@@ -173,7 +173,7 @@
     ];
 
     const texto = lineas.filter(l => l !== null).join('\n');
-    const url   = 'https://wa.me/5435255091520?text=' + encodeURIComponent(texto);
+    const url   = 'https://wa.me/5493525509152?text=' + encodeURIComponent(texto);
 
     document.getElementById('contact-form').style.display = 'none';
     document.getElementById('success-msg').style.display  = 'block';
