@@ -148,16 +148,36 @@
   if (!btn) return;
 
   btn.addEventListener('click', function () {
-    const nombre  = document.getElementById('nombre').value.trim();
-    const email   = document.getElementById('email').value.trim();
-    const mensaje = document.getElementById('mensaje').value.trim();
+    const nombre   = document.getElementById('nombre').value.trim();
+    const empresa  = document.getElementById('empresa').value.trim();
+    const email    = document.getElementById('email').value.trim();
+    const tel      = document.getElementById('tel').value.trim();
+    const tipo     = document.getElementById('tipo').value.trim();
+    const mensaje  = document.getElementById('mensaje').value.trim();
 
     if (!nombre || !email || !mensaje) {
       alert('Por favor completá nombre, email y mensaje.');
       return;
     }
 
+    const lineas = [
+      '👋 *Nueva consulta desde trioni.net*',
+      '',
+      `*Nombre:* ${nombre}`,
+      empresa  ? `*Empresa:* ${empresa}`           : null,
+      `*Email:* ${email}`,
+      tel      ? `*Teléfono:* ${tel}`              : null,
+      tipo     ? `*Tipo de proyecto:* ${tipo}`     : null,
+      '',
+      `*Mensaje:*\n${mensaje}`,
+    ];
+
+    const texto = lineas.filter(l => l !== null).join('\n');
+    const url   = 'https://wa.me/5435255091520?text=' + encodeURIComponent(texto);
+
     document.getElementById('contact-form').style.display = 'none';
     document.getElementById('success-msg').style.display  = 'block';
+
+    window.open(url, '_blank');
   });
 })();
