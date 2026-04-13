@@ -103,7 +103,35 @@
 })();
 
 
-/* ── FAQ ACCORDION ───────────────────────────────────────── */
+/* ── MOBILE MENU ─────────────────────────────────────────── */
+(function initMobileMenu() {
+  const hamburger = document.getElementById('nav-hamburger');
+  const menu      = document.getElementById('mobile-menu');
+  const overlay   = document.getElementById('mobile-overlay');
+  const closeBtn  = document.getElementById('mobile-menu-close');
+  if (!hamburger || !menu) return;
+
+  function open() {
+    menu.classList.add('open');
+    overlay.classList.add('open');
+    hamburger.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function close() {
+    menu.classList.remove('open');
+    overlay.classList.remove('open');
+    hamburger.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  hamburger.addEventListener('click', () => menu.classList.contains('open') ? close() : open());
+  overlay.addEventListener('click', close);
+  if (closeBtn) closeBtn.addEventListener('click', close);
+
+  // Close on link click
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+})();
 (function initFAQ() {
   document.querySelectorAll('.faq-q').forEach(btn => {
     btn.addEventListener('click', () => {
