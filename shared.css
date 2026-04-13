@@ -516,10 +516,13 @@ textarea { resize: vertical; min-height: 120px; }
 .mobile-overlay.open { opacity: 1; pointer-events: all; }
 
 @media (max-width: 768px) {
+  body { cursor: auto; }
+  #cursor, #cursor-ring { display: none; }
   nav { padding: .9rem 1.5rem; }
   .nav-links { display: none; }
   .nav-cta { display: none; }
   .nav-hamburger { display: flex; }
+  a, button { cursor: pointer; }
   .contact-layout { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
   .valores-grid { grid-template-columns: 1fr; }
