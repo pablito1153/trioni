@@ -276,6 +276,13 @@ footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 4
 .portfolio-info p { color: var(--muted); font-size: .85rem; line-height: 1.55; }
 .portfolio-more { margin-top: 2.5rem; text-align: center; }
 
+.faci-mock { background: var(--bg); border-radius: 6px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); width: 75%; box-shadow: 0 8px 24px rgba(0,0,0,0.5); }
+.faci-mock-bar { background: #0d2b1a; padding: .35rem .5rem; display: flex; gap: .3rem; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.faci-mock-bar span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.15); }
+.faci-mock-body { padding: .8rem; background: linear-gradient(135deg, #0d2b1a, #1a4a2e); }
+.faci-mock-title { font-size: .8rem; font-weight: 700; color: #fff; margin-bottom: .2rem; }
+.faci-mock-sub { font-size: .6rem; color: rgba(255,255,255,0.6); }
+
 .proceso-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
 .steps { display: flex; flex-direction: column; }
 .step { display: flex; gap: 2rem; align-items: flex-start; padding: 2rem 0; border-bottom: 1px solid var(--border); }
