@@ -1,0 +1,29 @@
+# TRIONI
+
+> Desarrollo web profesional en Córdoba, Argentina. Diseñamos y lanzamos sitios web a medida sin inversión inicial, con hosting, SSL y soporte técnico 24/7 incluidos.
+
+## Sobre TRIONI
+
+TRIONI es una empresa de desarrollo web con sede en Córdoba, Argentina. Nuestro modelo permite a emprendedores y pymes acceder a presencia digital profesional sin pagar costos de configuración o desarrollo por adelantado. Entregamos sitios en 7 días o menos y nos mantenemos como socios tecnológicos permanentes de nuestros clientes.
+
+## Servicios
+
+- **Diseño web personalizado**: sitios institucionales, tiendas online, landing pages y portales corporativos hechos a medida, sin inversión inicial.
+- **Servicio "Llave en mano"**: hosting en servidores de alta fidelidad, certificado SSL, dominio, monitoreo constante y gestión de correos profesionales incluidos.
+- **Mantenimiento y crecimiento continuo**: actualizaciones de contenido, mejoras de SEO, parches de seguridad, backups automáticos y soporte técnico prioritario.
+
+## Páginas
+
+- [Inicio](https://www.trioni.net/): propuesta de valor, servicios, proceso de trabajo y FAQ.
+- [Nuestro trabajo](https://www.trioni.net/trabajo.html): portfolio de proyectos realizados con resultados medibles.
+- [Nosotros](https://www.trioni.net/nosotros.html): historia, valores y equipo de TRIONI.
+- [Contacto](https://www.trioni.net/contacto.html): formulario de contacto, WhatsApp, email e Instagram.
+- [Política de privacidad](https://www.trioni.net/privacidad.html)
+- [Términos de uso](https://www.trioni.net/terminos.html)
+
+## Contacto
+
+- WhatsApp: +54 9 3525 509152
+- Email: contacto@trioni.net
+- Instagram: @trioninet
+- Ubicación: Córdoba, Argentina
