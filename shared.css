@@ -64,8 +64,20 @@ nav {
 }
 nav.scrolled { padding: .7rem 3rem; }
 
-.nav-logo { font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; color: var(--text); text-decoration: none; }
-.nav-logo span { color: var(--cyan); }
+.nav-logo {
+  display: flex; align-items: center; text-decoration: none;
+  color: var(--text); flex-shrink: 0;
+}
+.nav-logo .logo-full {
+  height: 22px; width: auto; display: block;
+  color: var(--text); transition: color .2s;
+}
+.nav-logo:hover .logo-full { color: var(--cyan); }
+
+.footer-logo { margin-bottom: .8rem; }
+.footer-logo .logo-mark { height: 32px; width: auto; display: block; color: var(--cyan); }
+
+.mobile-menu-header .nav-logo .logo-full { height: 20px; }
 
 .nav-links { display: flex; gap: 2.5rem; list-style: none; }
 .nav-links a {
@@ -154,7 +166,6 @@ footer { background: var(--bg2); border-top: 1px solid var(--border); padding: 4
 }
 .footer-brand p { color: var(--muted); font-size: .85rem; line-height: 1.7; margin: .8rem 0 1.2rem; }
 .footer-logo { font-size: 1.4rem; font-weight: 700; margin-bottom: .2rem; }
-.footer-logo span { color: var(--cyan); }
 .footer-location { color: var(--muted); font-size: .85rem; display: block; margin-top: .2rem; }
 .footer-col h4 { font-size: .72rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
 .footer-col a { display: block; color: var(--muted); text-decoration: none; font-size: .88rem; margin-bottom: .6rem; transition: color .2s; }
