@@ -393,6 +393,45 @@ blockquote { font-size: clamp(1rem, 2.2vw, 1.3rem); font-weight: 500; line-heigh
 .result-n { font-size: 1.2rem; font-weight: 700; color: var(--cyan); }
 .result-l { font-size: .65rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-top: .1rem; }
 
+/* Clickable thumb */
+.project-thumb-link { display: block; text-decoration: none; color: inherit; }
+.project-visit-badge {
+  position: absolute; bottom: 12px; right: 12px;
+  font-size: .65rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: #000; background: var(--cyan); padding: .25rem .7rem; border-radius: 100px;
+  opacity: 0; transition: opacity .25s;
+}
+.project-card:hover .project-visit-badge { opacity: 1; }
+
+/* Faci House mock */
+.faci-hero {
+  background: #0d3320 !important; padding: .7rem !important;
+  min-height: 90px !important; display: flex; flex-direction: column;
+  gap: .28rem; justify-content: flex-start !important;
+}
+.faci-ticker { font-size: .42rem; color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.06); padding: .15rem .4rem; border-radius: 2px; width: fit-content; }
+.faci-headline { font-size: .72rem; font-weight: 800; color: #fff; line-height: 1.2; }
+.faci-headline span { color: #f0a500; text-decoration: underline; }
+.faci-btns { display: flex; gap: .3rem; }
+.faci-btn-solid { font-size: .38rem; font-weight: 700; background: #f0a500; color: #000; padding: .2rem .45rem; border-radius: 100px; }
+.faci-btn-outline { font-size: .38rem; font-weight: 600; color: #fff; border: .5px solid rgba(255,255,255,0.4); padding: .2rem .45rem; border-radius: 100px; }
+.faci-stats { display: flex; gap: .5rem; }
+.faci-stats span { font-size: .38rem; color: #f0a500; }
+.faci-stats b { font-weight: 700; }
+
+/* Palettly mock */
+.palettly-hero {
+  background: #f5f3ee !important; padding: .7rem !important;
+  min-height: 90px !important; display: flex; flex-direction: column;
+  gap: .22rem; justify-content: flex-start !important;
+}
+.palettly-badge { font-size: .38rem; color: #2d6a2d; background: rgba(45,106,45,0.1); border: .5px solid rgba(45,106,45,0.3); padding: .15rem .45rem; border-radius: 100px; width: fit-content; }
+.palettly-headline { font-size: .72rem; font-weight: 800; color: #1a1a1a; line-height: 1.2; }
+.palettly-headline em { color: #2d6a2d; font-style: italic; }
+.palettly-sub { font-size: .38rem; color: #666; line-height: 1.4; }
+.palettly-tools { display: flex; flex-direction: column; gap: .15rem; margin-top: .05rem; }
+.palettly-tool { font-size: .38rem; color: #333; background: #fff; padding: .18rem .4rem; border-radius: 4px; border: .5px solid rgba(0,0,0,0.08); }
+
 .proceso-quick-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 4rem; }
 .pq-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 2rem; transition: border-color .3s, transform .3s; }
 .pq-card:hover { border-color: var(--cyan-dim); transform: translateY(-4px); }
