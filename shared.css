@@ -395,6 +395,9 @@ blockquote { font-size: clamp(1rem, 2.2vw, 1.3rem); font-weight: 500; line-heigh
 
 /* Clickable thumb */
 .project-thumb-link { display: block; text-decoration: none; color: inherit; }
+.screenshot-thumb { padding: 0; overflow: hidden; }
+.screenshot-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; transition: transform .4s; }
+.project-card:hover .screenshot-thumb img { transform: scale(1.04); }
 .project-visit-badge {
   position: absolute; bottom: 12px; right: 12px;
   font-size: .65rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
