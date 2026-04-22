@@ -1,0 +1,44 @@
+# TRIONI
+
+> TRIONI es una agencia de desarrollo web con sede en Córdoba, Argentina. Ofrece diseño web profesional sin costo inicial, con entrega en 7 días. Trabaja con emprendedores y pymes de todo el país.
+
+## Servicios
+
+- **Diseño web personalizado**: sitios institucionales, tiendas online, landing pages y portales corporativos, sin inversión inicial.
+- **Servicio llave en mano**: hosting en servidores de alta fidelidad, certificado SSL, dominio, monitoreo 24/7 y gestión de correos profesionales.
+- **Mantenimiento y crecimiento**: actualizaciones de contenido, mejoras de SEO, parches de seguridad, backups automáticos y soporte técnico prioritario.
+
+## Propuesta de valor
+
+- Sin costo inicial: el cliente no paga nada para arrancar
+- Entrega en 7 días o menos
+- Soporte técnico 24/7 incluido
+- Hosting y SSL incluidos en todos los planes
+- Cambios y actualizaciones sin costo adicional dentro del plan de mantenimiento
+
+## Preguntas frecuentes
+
+**¿Cuánto cuesta una página web?** No se cobra inversión inicial. El modelo es una cuota mensual que incluye hosting, SSL, mantenimiento y soporte.
+
+**¿En cuánto tiempo entregan el sitio?** En 7 días o menos desde la reunión inicial.
+
+**¿Qué incluye el mantenimiento mensual?** Actualizaciones de seguridad, backups automáticos, monitoreo 24/7, optimización de velocidad y soporte técnico prioritario.
+
+**¿Hacen envíos a todo el país?** Sí, trabajan con clientes en todo el territorio argentino de forma remota.
+
+**¿Cómo se solicitan cambios?** Por WhatsApp o email. Los ajustes menores se resuelven en menos de 24 horas.
+
+## Páginas
+
+- [Inicio](https://trioni.net/): propuesta de valor, servicios, proceso de trabajo y FAQ.
+- [Nuestro trabajo](https://trioni.net/trabajo.html): portfolio de proyectos realizados con resultados medibles.
+- [Nosotros](https://trioni.net/nosotros.html): historia, valores y equipo de TRIONI.
+- [Contacto](https://trioni.net/contacto.html): formulario, WhatsApp, email e Instagram.
+
+## Contacto
+
+- WhatsApp: +54 9 3525 509152
+- Email: contacto@trioni.net
+- Instagram: @trioninet
+- Ubicación: Córdoba, Argentina
+- Área de servicio: Argentina completa
