@@ -2,6 +2,32 @@
    TRIONI — shared.css
    ============================================================ */
 
+/* ── PAGE LOADER ──────────────────────────────────────────── */
+#page-loader {
+  position: fixed;
+  inset: 0;
+  background: #070b12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  transition: opacity 0.5s ease;
+}
+#page-loader.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.loader-logo {
+  color: var(--cyan);
+  width: clamp(160px, 30vw, 280px);
+  animation: loaderPulse 1.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px rgba(0,212,255,0.4));
+}
+@keyframes loaderPulse {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 18px rgba(0,212,255,0.4)); }
+  50%       { opacity: 0.5; filter: drop-shadow(0 0 6px rgba(0,212,255,0.15)); }
+}
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {

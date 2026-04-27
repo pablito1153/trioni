@@ -2,6 +2,16 @@
    TRIONI — Global JavaScript
    ============================================================ */
 
+/* ── PAGE LOADER ─────────────────────────────────────────── */
+(function initLoader() {
+  const loader = document.getElementById('page-loader');
+  if (!loader) return;
+  window.addEventListener('load', () => {
+    setTimeout(() => loader.classList.add('hidden'), 400);
+  });
+})();
+
+
 /* ── STARS BACKGROUND ────────────────────────────────────── */
 (function initStars() {
   const canvas = document.getElementById('stars');
