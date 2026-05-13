@@ -2,6 +2,13 @@
    TRIONI — Global JavaScript
    ============================================================ */
 
+/* ── COPYRIGHT YEAR ──────────────────────────────────────── */
+(function updateCopyrightYear() {
+  const year = new Date().getFullYear();
+  document.querySelectorAll('.footer-year').forEach(el => { el.textContent = year; });
+})();
+
+
 /* ── PAGE LOADER ─────────────────────────────────────────── */
 (function initLoader() {
   const loader = document.getElementById('page-loader');
