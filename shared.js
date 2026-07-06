@@ -224,5 +224,6 @@
     document.getElementById('success-msg').style.display  = 'block';
 
     window.open(url, '_blank');
+    window.location.href = 'gracias-contacto.html';
   });
 })();
