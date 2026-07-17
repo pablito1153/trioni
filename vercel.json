@@ -1,3 +1,11 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.trioni.net" }],
+      "destination": "https://trioni.net/:path*",
+      "permanent": true
+    }
+  ]
 }
