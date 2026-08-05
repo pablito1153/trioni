@@ -1,13 +1,15 @@
-# Diseño Web Profesional en Córdoba | Sin Costo Inicial – TRIONI
+# Desarrollo de Software y Web a Medida en Córdoba | TRIONI
 
-> Agencia de desarrollo web en Córdoba. Lanzamos tu sitio en 7 días sin inversión inicial. Hosting, SSL y soporte 24/7 incluidos.
+> Desarrollamos software a medida y sitios web profesionales en Córdoba, Argentina. Webapps de gestión, apps nativas para Windows, macOS, Android e iOS, automatización de procesos y sitios web sin inversión inicial. Soporte 24/7.
 
 ## Pages
 
-* [Diseño Web Profesional en Córdoba | Sin Costo Inicial – TRIONI](https://trioni.net/)
+* [Desarrollo de Software y Web a Medida en Córdoba | TRIONI](https://trioni.net/)
 
-* [Quiénes Somos | Equipo de Desarrollo Web en Córdoba – TRIONI](https://trioni.net/nosotros.html)
+* [Software a Medida en Córdoba | Sistemas y Apps – TRIONI](https://trioni.net/software.html)
 
-* [Portfolio de Proyectos Web | Casos de Éxito – TRIONI](https://trioni.net/trabajo.html)
+* [Portfolio de Proyectos Web y Software | Casos de Éxito – TRIONI](https://trioni.net/trabajo.html)
 
-* [Contacto | Pedí tu Presupuesto Web Gratis – TRIONI Córdoba](https://trioni.net/contacto.html)
+* [Quiénes Somos | Equipo de Software y Web en Córdoba – TRIONI](https://trioni.net/nosotros.html)
+
+* [Contacto | Presupuesto Web y Software Gratis – TRIONI Córdoba](https://trioni.net/contacto.html)

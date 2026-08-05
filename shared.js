@@ -2,6 +2,25 @@
    TRIONI — Global JavaScript
    ============================================================ */
 
+/* ── PREFERENCIAS DEL USUARIO ────────────────────────────────
+   Un único punto de verdad para "¿reduzco movimiento?" y
+   "¿estoy en pantalla chica?". Los efectos decorativos consultan
+   esto antes de arrancar en vez de correr siempre.            */
+const TRIONI = (function () {
+  const mqMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const mqChica      = window.matchMedia('(max-width: 768px)');
+  return {
+    sinMovimiento: () => mqMovimiento.matches,
+    pantallaChica: () => mqChica.matches,
+    onCambio(fn) {
+      const wrap = () => fn();
+      mqMovimiento.addEventListener('change', wrap);
+      mqChica.addEventListener('change', wrap);
+    }
+  };
+})();
+
+
 /* ── COPYRIGHT YEAR ──────────────────────────────────────── */
 (function updateCopyrightYear() {
   const year = new Date().getFullYear();
@@ -13,22 +32,35 @@
 (function initLoader() {
   const loader = document.getElementById('page-loader');
   if (!loader) return;
+  const ocultar = () => loader.classList.add('hidden');
   window.addEventListener('load', () => {
-    setTimeout(() => loader.classList.add('hidden'), 400);
+    if (TRIONI.sinMovimiento()) ocultar();
+    else setTimeout(ocultar, 400);
   });
+  // Red de seguridad: si `load` nunca llega, el loader no puede quedar tapando la página
+  setTimeout(ocultar, 4000);
 })();
 
 
-/* ── STARS BACKGROUND ────────────────────────────────────── */
+/* ── STARS BACKGROUND ────────────────────────────────────────
+   Decorativo. No corre con movimiento reducido, ni en pantallas
+   chicas (batería), ni con la pestaña en segundo plano.       */
 (function initStars() {
   const canvas = document.getElementById('stars');
   if (!canvas) return;
+
   const ctx = canvas.getContext('2d');
-  let W, H, stars = [];
+  let W, H, stars = [], rafId = null;
 
   function resize() {
-    W = canvas.width  = window.innerWidth;
-    H = canvas.height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth;
+    H = window.innerHeight;
+    canvas.width  = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.width  = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
   function makeStars() {
@@ -41,86 +73,168 @@
     }));
   }
 
-  function draw() {
+  function pintar(animando) {
     ctx.clearRect(0, 0, W, H);
     stars.forEach(s => {
-      s.o += s.s * 0.01;
-      if (s.o > 0.9 || s.o < 0.1) s.s *= -1;
+      if (animando) {
+        s.o += s.s * 0.01;
+        if (s.o > 0.9 || s.o < 0.1) s.s *= -1;
+      }
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(0,212,255,${s.o})`;
       ctx.fill();
     });
-    requestAnimationFrame(draw);
+  }
+
+  function loop() {
+    pintar(true);
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function parar() {
+    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+  }
+
+  function arrancar() {
+    parar();
+    if (TRIONI.pantallaChica()) { ctx.clearRect(0, 0, W, H); return; }
+    if (TRIONI.sinMovimiento()) { pintar(false); return; }  // campo fijo, sin titileo
+    loop();
   }
 
   resize();
   makeStars();
-  draw();
-  window.addEventListener('resize', () => { resize(); makeStars(); });
+  arrancar();
+
+  window.addEventListener('resize', () => { resize(); makeStars(); arrancar(); });
+  document.addEventListener('visibilitychange', () => { document.hidden ? parar() : arrancar(); });
+  TRIONI.onCambio(arrancar);
 })();
 
 
-/* ── CUSTOM CURSOR ───────────────────────────────────────── */
+/* ── CUSTOM CURSOR ───────────────────────────────────────────
+   En ≤768px los elementos están en display:none, así que el bucle
+   no debe existir. Con movimiento reducido tampoco.           */
 (function initCursor() {
   const cur  = document.getElementById('cursor');
   const ring = document.getElementById('cursor-ring');
   if (!cur || !ring) return;
 
-  let mx = 0, my = 0, rx = 0, ry = 0;
+  let mx = 0, my = 0, rx = 0, ry = 0, rafId = null;
 
-  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  function mover(e) { mx = e.clientX; my = e.clientY; }
 
-  (function animate() {
+  function animate() {
     rx += (mx - rx) * 0.12;
     ry += (my - ry) * 0.12;
-    cur.style.left  = mx + 'px';
-    cur.style.top   = my + 'px';
-    ring.style.left = rx + 'px';
-    ring.style.top  = ry + 'px';
-    requestAnimationFrame(animate);
-  })();
+    // El JS sólo posiciona. El crecimiento en hover lo hace ::before con su
+    // propia transición, así no compite con estas escrituras por frame.
+    cur.style.transform  = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
+    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
+    rafId = requestAnimationFrame(animate);
+  }
+
+  function parar() {
+    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+    document.removeEventListener('mousemove', mover);
+    document.body.classList.remove('cursor-custom');
+  }
+
+  function arrancar() {
+    parar();
+    if (TRIONI.pantallaChica() || TRIONI.sinMovimiento()) return;
+    document.body.classList.add('cursor-custom');
+    document.addEventListener('mousemove', mover);
+    animate();
+  }
+
+  arrancar();
+  document.addEventListener('visibilitychange', () => { document.hidden ? parar() : arrancar(); });
+  TRIONI.onCambio(arrancar);
 })();
 
 
-/* ── NAV: SCROLL SHRINK + PROGRESS BAR ──────────────────── */
+/* ── NAV: SCROLL SHRINK + PROGRESS BAR ──────────────────────
+   El alto total se cachea: leerlo en cada evento de scroll
+   forzaba un recálculo de layout sincrónico por evento.       */
 (function initNav() {
   const nav  = document.getElementById('nav');
   const prog = document.getElementById('progress');
+  if (!nav && !prog) return;
 
-  window.addEventListener('scroll', () => {
+  let total = 1, pendiente = false;
+
+  function medir() {
+    total = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+  }
+
+  function pintar() {
+    pendiente = false;
     const scrolled = window.scrollY;
-    const total    = document.body.scrollHeight - window.innerHeight;
-
     if (nav)  nav.classList.toggle('scrolled', scrolled > 60);
-    if (prog) prog.style.width = (scrolled / total * 100) + '%';
-  });
+    if (prog) prog.style.transform = 'scaleX(' + Math.min(scrolled / total, 1) + ')';
+  }
+
+  function alScrollear() {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(pintar);
+  }
+
+  medir();
+  pintar();
+  window.addEventListener('scroll', alScrollear, { passive: true });
+  window.addEventListener('resize', () => { medir(); alScrollear(); });
+  window.addEventListener('load', () => { medir(); alScrollear(); });
 })();
 
 
 /* ── ACTIVE NAV LINK ─────────────────────────────────────── */
 (function setActiveLink() {
-  const path = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav-links a').forEach(a => {
+  // En producción `cleanUrls` sirve las páginas sin extensión (/software),
+  // así que normalizamos ambos lados quitando el .html antes de comparar.
+  const normalize = s => (s.split('#')[0].split('?')[0].replace(/\.html$/, '') || 'index');
+  const path = normalize(window.location.pathname.split('/').pop());
+
+  document.querySelectorAll('.nav-links a, .mobile-nav-links a').forEach(a => {
     const href = a.getAttribute('href');
     if (!href) return;
-    const linkFile = href.split('/').pop().split('#')[0] || 'index.html';
-    if (linkFile === path) a.classList.add('active');
+    if (normalize(href.split('/').pop()) === path) {
+      a.classList.add('active');
+      a.setAttribute('aria-current', 'page');
+    }
   });
 })();
 
 
-/* ── SCROLL REVEAL ───────────────────────────────────────── */
+/* ── SCROLL REVEAL ───────────────────────────────────────────
+   El contenido es visible por defecto (ver .reveal en el CSS):
+   esto sólo agrega la entrada. Con movimiento reducido se marca
+   todo visible de una y no se observa nada.                   */
 (function initReveal() {
-  const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  const items = document.querySelectorAll('.reveal');
+  if (!items.length) return;
+
+  if (TRIONI.sinMovimiento() || !('IntersectionObserver' in window)) {
+    items.forEach(el => el.classList.add('visible'));
+    return;
+  }
+
+  const obs = new IntersectionObserver((entries, o) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); o.unobserve(e.target); }
+    });
   }, { threshold: 0.1 });
 
-  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  items.forEach(el => obs.observe(el));
 })();
 
 
-/* ── MOBILE MENU ─────────────────────────────────────────── */
+/* ── MOBILE MENU ─────────────────────────────────────────────
+   Cerrado, el panel queda `inert`: fuera del orden de tabulación
+   y del árbol de accesibilidad. Sin eso, un usuario de teclado
+   tabulaba por 7 enlaces invisibles en cada página.           */
 (function initMobileMenu() {
   const hamburger = document.getElementById('nav-hamburger');
   const menu      = document.getElementById('mobile-menu');
@@ -128,102 +242,301 @@
   const closeBtn  = document.getElementById('mobile-menu-close');
   if (!hamburger || !menu) return;
 
+  hamburger.setAttribute('aria-expanded', 'false');
+  hamburger.setAttribute('aria-controls', 'mobile-menu');
+
+  function bloquear(si) {
+    // `inert` es lo que saca el panel del foco; el fallback cubre navegadores viejos
+    if ('inert' in HTMLElement.prototype) menu.inert = si;
+    else menu.querySelectorAll('a, button').forEach(el => el.tabIndex = si ? -1 : 0);
+    menu.setAttribute('aria-hidden', si ? 'true' : 'false');
+  }
+
   function open() {
     menu.classList.add('open');
-    overlay.classList.add('open');
+    if (overlay) overlay.classList.add('open');
     hamburger.classList.add('open');
+    hamburger.setAttribute('aria-expanded', 'true');
     document.body.style.overflow = 'hidden';
+    bloquear(false);
+    (closeBtn || menu.querySelector('a')).focus();
   }
 
-  function close() {
+  function close(devolverFoco) {
     menu.classList.remove('open');
-    overlay.classList.remove('open');
+    if (overlay) overlay.classList.remove('open');
     hamburger.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
+    bloquear(true);
+    if (devolverFoco) hamburger.focus();
   }
 
-  hamburger.addEventListener('click', () => menu.classList.contains('open') ? close() : open());
-  overlay.addEventListener('click', close);
-  if (closeBtn) closeBtn.addEventListener('click', close);
+  bloquear(true);
 
-  // Close on link click
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+  hamburger.addEventListener('click', () => menu.classList.contains('open') ? close(true) : open());
+  if (overlay)  overlay.addEventListener('click', () => close(true));
+  if (closeBtn) closeBtn.addEventListener('click', () => close(true));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => close(false)));
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && menu.classList.contains('open')) close(true);
+  });
 })();
-(function initFAQ() {
-  document.querySelectorAll('.faq-q').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const item    = btn.parentElement;
-      const wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-      if (!wasOpen) item.classList.add('open');
+
+
+/* ── GALERÍA MODAL (carrusel de mockups) ─────────────────────
+   Uso: un disparador con data-gallery="<id>" (y opcionalmente
+   data-gallery-index="<n>") más un <template id="gallery-<id>">
+   que contenga <figure><img><figcaption> por cada imagen.       */
+(function initGallery() {
+  const triggers = document.querySelectorAll('[data-gallery]');
+  if (!triggers.length || !window.HTMLDialogElement) return;
+
+  let dialog, imgEl, capEl, dotsEl, counterEl;
+  let slides = [], current = 0, lastFocused = null;
+
+  function build() {
+    dialog = document.createElement('dialog');
+    dialog.className = 'gallery-modal';
+    dialog.setAttribute('aria-label', 'Galería de imágenes del proyecto');
+    const chevron = d => '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    dialog.innerHTML =
+      '<button class="gallery-close" aria-label="Cerrar galería">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 18 18M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+      '</button>' +
+      '<button class="gallery-nav gallery-prev" aria-label="Imagen anterior">' + chevron('M15 5 8 12l7 7') + '</button>' +
+      '<figure class="gallery-stage"><img class="gallery-img" alt=""><figcaption class="gallery-caption"></figcaption></figure>' +
+      '<button class="gallery-nav gallery-next" aria-label="Imagen siguiente">' + chevron('M9 5l7 7-7 7') + '</button>' +
+      '<div class="gallery-footer"><div class="gallery-dots"></div><span class="gallery-counter" aria-live="polite"></span></div>';
+    document.body.appendChild(dialog);
+
+    imgEl     = dialog.querySelector('.gallery-img');
+    capEl     = dialog.querySelector('.gallery-caption');
+    dotsEl    = dialog.querySelector('.gallery-dots');
+    counterEl = dialog.querySelector('.gallery-counter');
+
+    dialog.querySelector('.gallery-close').addEventListener('click', () => dialog.close());
+    dialog.querySelector('.gallery-prev').addEventListener('click', () => go(current - 1));
+    dialog.querySelector('.gallery-next').addEventListener('click', () => go(current + 1));
+
+    // Clic fuera de la imagen cierra
+    dialog.addEventListener('click', e => {
+      if (e.target === dialog || e.target.classList.contains('gallery-stage')) dialog.close();
+    });
+
+    dialog.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft')  { e.preventDefault(); go(current - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+    });
+
+    dialog.addEventListener('close', () => {
+      document.body.classList.remove('gallery-open');
+      if (lastFocused) lastFocused.focus();
+    });
+  }
+
+  function go(i) {
+    if (slides.length < 2) i = 0;
+    current = (i + slides.length) % slides.length;
+    const s = slides[current];
+
+    imgEl.classList.remove('is-in');
+    imgEl.src = s.src;
+    imgEl.alt = s.alt;
+    if (!TRIONI.sinMovimiento()) {
+      void imgEl.offsetWidth;          // reinicia la animación de entrada
+      imgEl.classList.add('is-in');
+    }
+
+    capEl.textContent = s.caption;
+    capEl.hidden = !s.caption;
+    counterEl.textContent = slides.length > 1 ? (current + 1) + ' / ' + slides.length : '';
+
+    dotsEl.querySelectorAll('button').forEach((d, n) => {
+      d.classList.toggle('active', n === current);
+      d.setAttribute('aria-current', n === current ? 'true' : 'false');
+    });
+  }
+
+  function open(id, startIndex, source) {
+    const tpl = document.getElementById('gallery-' + id);
+    if (!tpl) return;
+
+    slides = [...tpl.content.querySelectorAll('figure')].map(fig => {
+      const img = fig.querySelector('img');
+      const cap = fig.querySelector('figcaption');
+      return { src: img.getAttribute('src'), alt: img.getAttribute('alt') || '', caption: cap ? cap.textContent.trim() : '' };
+    });
+    if (!slides.length) return;
+
+    if (!dialog) build();
+
+    dotsEl.innerHTML = '';
+    if (slides.length > 1) {
+      slides.forEach((s, n) => {
+        const dot = document.createElement('button');
+        dot.className = 'gallery-dot';
+        dot.setAttribute('aria-label', 'Ver imagen ' + (n + 1));
+        dot.addEventListener('click', () => go(n));
+        dotsEl.appendChild(dot);
+      });
+    }
+    dialog.classList.toggle('single', slides.length < 2);
+
+    lastFocused = source || null;
+    document.body.classList.add('gallery-open');
+    go(startIndex);
+    dialog.showModal();
+  }
+
+  triggers.forEach(t => {
+    t.addEventListener('click', e => {
+      e.preventDefault();
+      open(t.dataset.gallery, parseInt(t.dataset.galleryIndex, 10) || 0, t);
     });
   });
 })();
-/* ============================================================
-   TRIONI — trabajo.js  (portfolio filter)
-   ============================================================ */
 
+
+/* ── FAQ ─────────────────────────────────────────────────────
+   La respuesta cerrada queda `inert`: antes seguía expuesta al
+   lector de pantalla, que leía las 8 respuestas seguidas.
+   Ojo: `inert` va en el div interno, no en .faq-a. Puesto sobre
+   el elemento que transiciona, Chrome congela la transición de
+   max-height y el acordeón no se abre.                        */
+(function initFAQ() {
+  const items = document.querySelectorAll('.faq-item');
+  if (!items.length) return;
+  const soportaInert = 'inert' in HTMLElement.prototype;
+  const cuerpo = a => a.firstElementChild || a;
+
+  items.forEach((item, i) => {
+    const btn = item.querySelector('.faq-q');
+    const ans = item.querySelector('.faq-a');
+    if (!btn || !ans) return;
+
+    const id = 'faq-a-' + i;
+    ans.id = id;
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', id);
+    if (soportaInert) cuerpo(ans).inert = true;
+
+    btn.addEventListener('click', () => {
+      const abrir = !item.classList.contains('open');
+
+      items.forEach(otro => {
+        otro.classList.remove('open');
+        const b = otro.querySelector('.faq-q'), a = otro.querySelector('.faq-a');
+        if (b) b.setAttribute('aria-expanded', 'false');
+        if (a && soportaInert) cuerpo(a).inert = true;
+      });
+
+      if (abrir) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        if (soportaInert) cuerpo(ans).inert = false;
+      }
+    });
+  });
+})();
+
+
+/* ============================================================
+   TRIONI — portfolio filter
+   ============================================================ */
 (function initPortfolioFilter() {
   const buttons = document.querySelectorAll('.filter-btn');
   const cards   = document.querySelectorAll('.project-card');
-
   if (!buttons.length) return;
 
   buttons.forEach(btn => {
+    btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
+
     btn.addEventListener('click', () => {
       const filter = btn.dataset.filter;
 
-      buttons.forEach(b => b.classList.remove('active'));
+      buttons.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
 
       cards.forEach(card => {
-        const cat = card.dataset.category;
+        const cat  = card.dataset.category;
         const show = filter === 'all' || cat === filter || cat === 'all';
         card.classList.toggle('hidden', !show);
       });
     });
   });
 })();
+
+
 /* ============================================================
-   TRIONI — contacto.js  (form submission)
+   TRIONI — formulario de contacto
    ============================================================ */
-
 (function initContactForm() {
-  const btn = document.getElementById('submit-btn');
-  if (!btn) return;
+  const form = document.getElementById('contact-form');
+  if (!form || form.tagName !== 'FORM') return;
 
-  btn.addEventListener('click', function () {
-    const nombre   = document.getElementById('nombre').value.trim();
-    const empresa  = document.getElementById('empresa').value.trim();
-    const email    = document.getElementById('email').value.trim();
-    const tel      = document.getElementById('tel').value.trim();
-    const tipo     = document.getElementById('tipo').value.trim();
-    const mensaje  = document.getElementById('mensaje').value.trim();
+  const campos = {
+    nombre:  { el: form.nombre,  msg: 'Necesitamos tu nombre para saber cómo dirigirnos a vos.' },
+    email:   { el: form.email,   msg: 'Necesitamos un email válido para poder responderte.' },
+    mensaje: { el: form.mensaje, msg: 'Contanos brevemente qué necesitás.' },
+  };
 
-    if (!nombre || !email || !mensaje) {
-      alert('Por favor completá nombre, email y mensaje.');
+  function errorDe(nombre) { return document.getElementById('error-' + nombre); }
+
+  function validarCampo(nombre) {
+    const { el, msg } = campos[nombre];
+    const box = errorDe(nombre);
+    const ok  = el.value.trim() !== '' && el.checkValidity();
+
+    el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    if (box) { box.textContent = ok ? '' : msg; box.hidden = ok; }
+    return ok;
+  }
+
+  Object.keys(campos).forEach(nombre => {
+    const el = campos[nombre].el;
+    if (!el) return;
+    // Sólo validamos al salir del campo, no mientras escribe
+    el.addEventListener('blur', () => validarCampo(nombre));
+    el.addEventListener('input', () => {
+      if (el.getAttribute('aria-invalid') === 'true') validarCampo(nombre);
+    });
+  });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+
+    const fallos = Object.keys(campos).filter(n => !validarCampo(n));
+    if (fallos.length) {
+      const primero = campos[fallos[0]].el;
+      primero.focus();
+      primero.scrollIntoView({ block: 'center', behavior: TRIONI.sinMovimiento() ? 'auto' : 'smooth' });
       return;
     }
 
+    const v = n => (form[n] && form[n].value.trim()) || '';
     const lineas = [
       '👋 *Nueva consulta desde trioni.net*',
       '',
-      `*Nombre:* ${nombre}`,
-      empresa  ? `*Empresa:* ${empresa}`           : null,
-      `*Email:* ${email}`,
-      tel      ? `*Teléfono:* ${tel}`              : null,
-      tipo     ? `*Tipo de proyecto:* ${tipo}`     : null,
+      `*Nombre:* ${v('nombre')}`,
+      v('empresa') ? `*Empresa:* ${v('empresa')}` : null,
+      `*Email:* ${v('email')}`,
+      v('tel')  ? `*Teléfono:* ${v('tel')}`              : null,
+      v('tipo') ? `*Tipo de proyecto:* ${v('tipo')}`     : null,
       '',
-      `*Mensaje:*\n${mensaje}`,
+      `*Mensaje:*\n${v('mensaje')}`,
     ];
 
     const texto = lineas.filter(l => l !== null).join('\n');
     const url   = 'https://wa.me/5493525509152?text=' + encodeURIComponent(texto);
 
-    document.getElementById('contact-form').style.display = 'none';
-    document.getElementById('success-msg').style.display  = 'block';
+    form.style.display = 'none';
+    const ok = document.getElementById('success-msg');
+    if (ok) { ok.style.display = 'block'; ok.focus(); }
 
-    window.open(url, '_blank');
+    window.open(url, '_blank', 'noopener');
     window.location.href = 'gracias-contacto.html';
   });
 })();
