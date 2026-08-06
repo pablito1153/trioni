@@ -42,15 +42,28 @@ const TRIONI = (function () {
 })();
 
 
-/* ── STARS BACKGROUND ────────────────────────────────────────
-   Decorativo. No corre con movimiento reducido, ni en pantallas
-   chicas (batería), ni con la pestaña en segundo plano.       */
+/* ── CAMPO DE ESTRELLAS REACTIVO ─────────────────────────────
+   El efecto de cursor vive acá, en el fondo, y no en una forma
+   flotante encima: las estrellas cerca del puntero se encienden y
+   se apartan, y vuelven a su lugar al alejarse. Así el cursor del
+   sistema queda visible, que es lo correcto para accesibilidad.
+
+   No corre con movimiento reducido, ni en pantallas chicas
+   (batería y además no hay puntero), ni con la pestaña oculta.  */
 (function initStars() {
   const canvas = document.getElementById('stars');
   if (!canvas) return;
 
   const ctx = canvas.getContext('2d');
+
+  const CANTIDAD = 260;  // más densidad: si no, dentro del radio caen 12 estrellas y no se lee
+  const RADIO    = 200;   // alcance de la influencia del puntero, en px
+  const EMPUJE   = 26;    // desplazamiento máximo de una estrella, en px
+  const RADIO2   = RADIO * RADIO;
+  const SEGUIR   = 0.12;  // suavizado del retorno a la posición base
+
   let W, H, stars = [], rafId = null;
+  let px = -9999, py = -9999;   // puntero fuera de alcance hasta que se mueva
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -64,27 +77,61 @@ const TRIONI = (function () {
   }
 
   function makeStars() {
-    stars = Array.from({ length: 180 }, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: Math.random() * 1.2 + 0.2,
-      o: Math.random() * 0.7 + 0.1,
-      s: Math.random() * 0.3 + 0.1,
-    }));
+    stars = Array.from({ length: CANTIDAD }, () => {
+      const bx = Math.random() * W, by = Math.random() * H;
+      return {
+        bx, by,                                   // posición de reposo
+        x: bx, y: by,                             // posición actual
+        r: Math.random() * 1.2 + 0.2,
+        o: Math.random() * 0.7 + 0.1,             // titileo base
+        s: Math.random() * 0.3 + 0.1,
+        b: 0,                                     // cercanía al puntero, 0..1
+      };
+    });
   }
 
   function pintar(animando) {
     ctx.clearRect(0, 0, W, H);
-    stars.forEach(s => {
+
+    for (const s of stars) {
       if (animando) {
         s.o += s.s * 0.01;
         if (s.o > 0.9 || s.o < 0.1) s.s *= -1;
+
+        // Cuánto la afecta el puntero, y hacia dónde la empuja
+        const dx = s.bx - px, dy = s.by - py;
+        const d2 = dx * dx + dy * dy;
+        let destinoX = s.bx, destinoY = s.by, cerca = 0;
+
+        if (d2 < RADIO2) {
+          const d = Math.sqrt(d2) || 0.001;
+          const f = 1 - d / RADIO;
+          cerca = f * f;                          // cae suave hacia el borde
+          destinoX = s.bx + (dx / d) * EMPUJE * cerca;
+          destinoY = s.by + (dy / d) * EMPUJE * cerca;
+        }
+
+        s.x += (destinoX - s.x) * SEGUIR;
+        s.y += (destinoY - s.y) * SEGUIR;
+        s.b += (cerca - s.b) * SEGUIR;
       }
+
+      const alpha = Math.min(s.o + s.b * 0.9, 1);
+      const radio = s.r * (1 + s.b * 1.9);
+
+      // Halo sólo en las que están realmente cerca: evita 180 gradientes por frame
+      if (s.b > 0.1) {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, radio * 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(0,212,255,${s.b * 0.2})`;
+        ctx.fill();
+      }
+
       ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(0,212,255,${s.o})`;
+      ctx.arc(s.x, s.y, radio, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0,212,255,${alpha})`;
       ctx.fill();
-    });
+    }
   }
 
   function loop() {
@@ -96,10 +143,12 @@ const TRIONI = (function () {
     if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
   }
 
+  function alejarPuntero() { px = -9999; py = -9999; }
+
   function arrancar() {
     parar();
     if (TRIONI.pantallaChica()) { ctx.clearRect(0, 0, W, H); return; }
-    if (TRIONI.sinMovimiento()) { pintar(false); return; }  // campo fijo, sin titileo
+    if (TRIONI.sinMovimiento()) { alejarPuntero(); pintar(false); return; }  // campo fijo
     loop();
   }
 
@@ -107,49 +156,15 @@ const TRIONI = (function () {
   makeStars();
   arrancar();
 
+  // El puntero sólo se registra: el bucle ya existente lo consume por frame
+  window.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    px = e.clientX; py = e.clientY;
+  }, { passive: true });
+  document.addEventListener('pointerleave', alejarPuntero);
+  window.addEventListener('blur', alejarPuntero);
+
   window.addEventListener('resize', () => { resize(); makeStars(); arrancar(); });
-  document.addEventListener('visibilitychange', () => { document.hidden ? parar() : arrancar(); });
-  TRIONI.onCambio(arrancar);
-})();
-
-
-/* ── CUSTOM CURSOR ───────────────────────────────────────────
-   En ≤768px los elementos están en display:none, así que el bucle
-   no debe existir. Con movimiento reducido tampoco.           */
-(function initCursor() {
-  const cur  = document.getElementById('cursor');
-  const ring = document.getElementById('cursor-ring');
-  if (!cur || !ring) return;
-
-  let mx = 0, my = 0, rx = 0, ry = 0, rafId = null;
-
-  function mover(e) { mx = e.clientX; my = e.clientY; }
-
-  function animate() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    // El JS sólo posiciona. El crecimiento en hover lo hace ::before con su
-    // propia transición, así no compite con estas escrituras por frame.
-    cur.style.transform  = `translate(${mx}px, ${my}px) translate(-50%, -50%)`;
-    ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%, -50%)`;
-    rafId = requestAnimationFrame(animate);
-  }
-
-  function parar() {
-    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
-    document.removeEventListener('mousemove', mover);
-    document.body.classList.remove('cursor-custom');
-  }
-
-  function arrancar() {
-    parar();
-    if (TRIONI.pantallaChica() || TRIONI.sinMovimiento()) return;
-    document.body.classList.add('cursor-custom');
-    document.addEventListener('mousemove', mover);
-    animate();
-  }
-
-  arrancar();
   document.addEventListener('visibilitychange', () => { document.hidden ? parar() : arrancar(); });
   TRIONI.onCambio(arrancar);
 })();

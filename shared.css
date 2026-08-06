@@ -49,8 +49,6 @@
   --z-overlay:     499;
   --z-drawer:      500;
   --z-float:       600;
-  --z-cursor-ring: 900;
-  --z-cursor:      901;
   --z-skip:       1000;
   --z-loader:     1100;
 }
@@ -85,38 +83,6 @@ body {
   font-family: 'Space Grotesk', sans-serif;
   overflow-x: hidden;
 }
-
-/* ── CURSOR ──────────────────────────────────────────────────
-   El cursor del sistema sólo se oculta cuando el JS confirmó que
-   el reemplazo está activo (.cursor-custom). Antes se ocultaba
-   siempre: si el script fallaba, no quedaba ningún cursor.     */
-#cursor, #cursor-ring { display: none; }
-
-body.cursor-custom { cursor: none; }
-body.cursor-custom #cursor,
-body.cursor-custom #cursor-ring { display: block; }
-
-#cursor {
-  position: fixed; top: 0; left: 0; width: 10px; height: 10px;
-  background: var(--cyan); border-radius: 50%;
-  pointer-events: none; z-index: var(--z-cursor);
-  mix-blend-mode: screen;
-  will-change: transform;
-}
-#cursor-ring {
-  position: fixed; top: 0; left: 0; width: 36px; height: 36px;
-  pointer-events: none; z-index: var(--z-cursor-ring);
-  will-change: transform;
-}
-/* El círculo vive en ::before para poder escalar sin animar width/height
-   ni pelearse con el transform de posición que escribe el JS por frame */
-#cursor-ring::before {
-  content: ''; position: absolute; inset: 0;
-  border: 1.5px solid var(--cyan-glow); border-radius: 50%;
-  transition: transform .3s cubic-bezier(.25,1,.5,1), border-color .3s;
-}
-body.cursor-custom:has(a:hover) #cursor-ring::before,
-body.cursor-custom:has(button:hover) #cursor-ring::before { transform: scale(1.55); border-color: var(--cyan); }
 
 /* ── FOCO VISIBLE ────────────────────────────────────────────
    Un único anillo para todo el sitio. Antes sólo sobrevivía el
@@ -155,53 +121,90 @@ body.cursor-custom:has(button:hover) #cursor-ring::before { transform: scale(1.5
   will-change: transform;
 }
 
-/* ── NAV ─────────────────────────────────────────────────── */
-/* Scopeado por id: un <nav> secundario (ej. la 404) no debe volverse fijo */
+/* ── NAV FLOTANTE (píldora) ──────────────────────────────────
+   Barra despegada de los bordes, en cápsula, con la marca en un
+   disco de acento a la izquierda y la página actual marcada como
+   píldora contorneada. Scopeado por id: un <nav> secundario
+   (ej. el mapa de la 404) no debe volverse fijo.               */
 nav#nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: var(--z-sticky);
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 1.1rem 3rem;
-  background: rgba(7,11,18,0.75); backdrop-filter: blur(18px);
-  border-bottom: 1px solid var(--border); transition: padding .3s;
+  position: fixed; top: .9rem; left: 50%; z-index: var(--z-sticky);
+  width: fit-content; max-width: calc(100% - 1.8rem);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .4rem .45rem;
+  border-radius: 999px;
+  background: rgba(11,16,27,0.72);
+  backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.45);
+  /* Se mueve con transform, no con top: así no dispara layout por frame */
+  transform: translateX(-50%);
+  transition: transform .3s cubic-bezier(.25,1,.5,1), background .3s, box-shadow .3s, border-color .3s;
 }
-nav#nav.scrolled { padding: .7rem 3rem; }
+nav#nav.scrolled {
+  transform: translateX(-50%) translateY(-.25rem);
+  background: rgba(11,16,27,0.9);
+  border-color: rgba(255,255,255,0.1);
+  box-shadow: 0 14px 50px rgba(0,0,0,0.6);
+}
 
+/* Marca: arriba de todo se lee TRIONI completo; al scrollear la cápsula
+   se encoge y el logotipo cede el lugar al monograma TR (logo-tr, la
+   marca sola: nada de disco de fondo, que sería reproducir el favicon).
+   Los dos SVG comparten la misma celda de grid y se cruzan por opacidad. */
 .nav-logo {
-  display: flex; align-items: center; text-decoration: none;
-  color: var(--text); flex-shrink: 0; min-height: 44px;
+  position: relative; overflow: hidden;
+  width: 96px; height: 44px; min-height: 44px; flex-shrink: 0;
+  display: grid; place-items: center; text-decoration: none;
+  transition: width .38s cubic-bezier(.25,1,.5,1);
 }
-.nav-logo .logo-full {
-  height: 22px; width: auto; display: block;
-  color: var(--text); transition: color .2s;
+.nav-logo .logo-full,
+.nav-logo .logo-mark {
+  grid-area: 1 / 1; width: auto; display: block;
+  transition: opacity .26s ease, transform .38s cubic-bezier(.25,1,.5,1), color .2s;
 }
-.nav-logo:hover .logo-full { color: var(--cyan); }
+.nav-logo .logo-full { height: 20px; color: var(--text); }
+.nav-logo .logo-mark { height: 21px; color: var(--text); opacity: 0; transform: scale(.6); }
+.nav-logo:hover .logo-full,
+.nav-logo:hover .logo-mark { color: var(--cyan); }
+
+/* Estado con scroll: sólo el monograma */
+nav#nav.scrolled .nav-logo { width: 44px; }
+nav#nav.scrolled .nav-logo .logo-full { opacity: 0; transform: scale(.6); }
+nav#nav.scrolled .nav-logo .logo-mark { opacity: 1; transform: scale(1); }
 
 .footer-logo { margin-bottom: .8rem; }
 .footer-logo .logo-mark { height: 32px; width: auto; display: block; color: var(--cyan); }
 
-.mobile-menu-header .nav-logo .logo-full { height: 20px; }
+/* En el panel mobile la marca vuelve a ser el logotipo completo */
+.mobile-menu-header .nav-logo {
+  width: auto; height: auto; background: none; border-radius: 0;
+  display: flex; align-items: center; overflow: visible;
+}
+.mobile-menu-header .nav-logo:hover { transform: none; box-shadow: none; }
+.mobile-menu-header .nav-logo .logo-full { height: 20px; color: var(--text); }
 
-.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links { display: flex; align-items: center; gap: .15rem; list-style: none; }
 .nav-links a {
-  color: var(--muted); text-decoration: none; font-size: .85rem;
-  font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
-  transition: color .2s; position: relative;
+  display: block; padding: .58rem 1.05rem;
+  border: 1px solid transparent; border-radius: 999px;
+  color: var(--muted); text-decoration: none;
+  font-size: .84rem; font-weight: 500; letter-spacing: .01em;
+  white-space: nowrap;
+  transition: color .2s, background .2s, border-color .2s;
 }
-.nav-links a::after {
-  content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
-  height: 1px; background: var(--cyan);
-  transform: scaleX(0); transform-origin: 0 50%; transition: transform .3s;
+.nav-links a:hover { color: var(--text); background: rgba(255,255,255,0.055); }
+.nav-links a.active {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  background: rgba(0,212,255,0.07);
 }
-.nav-links a:hover { color: var(--text); }
-.nav-links a:hover::after,
-.nav-links a.active::after { transform: scaleX(1); }
-.nav-links a.active { color: var(--cyan); }
 
 .nav-cta {
-  padding: .55rem 1.4rem; background: var(--cyan); color: #000;
-  border: none; border-radius: 6px; font-weight: 700;
-  font-family: 'Space Grotesk', sans-serif; font-size: .82rem;
-  letter-spacing: .06em; text-transform: uppercase;
+  flex-shrink: 0;
+  padding: .62rem 1.3rem; background: var(--cyan); color: #000;
+  border: none; border-radius: 999px; font-weight: 700;
+  font-family: 'Space Grotesk', sans-serif; font-size: .78rem;
+  letter-spacing: .04em; white-space: nowrap;
   text-decoration: none; transition: background .2s, transform .15s, box-shadow .2s;
 }
 .nav-cta:hover { background: #33ddff; box-shadow: 0 0 20px var(--cyan-glow); transform: translateY(-1px); }
@@ -884,10 +887,7 @@ textarea[aria-invalid="true"]:focus { border-color: #ff6b6b; }
 }
 @keyframes galleryFade { from { opacity: 0; } to { opacity: 1; } }
 
-/* El cursor personalizado queda debajo del top-layer: devolvemos el real */
-body.gallery-open { cursor: auto; overflow: hidden; }
-body.gallery-open #cursor,
-body.gallery-open #cursor-ring { display: none; }
+body.gallery-open { overflow: hidden; }
 .gallery-modal button { cursor: pointer; font-family: 'Space Grotesk', sans-serif; }
 
 .gallery-stage {
@@ -1068,10 +1068,11 @@ body.gallery-open #cursor-ring { display: none; }
 .nav-hamburger {
   display: none;
   flex-direction: column; justify-content: center; align-items: center;
-  gap: 5px; width: 44px; height: 44px;
-  background: none; border: 1px solid var(--border); border-radius: 8px; padding: 0; transition: border-color .2s;
+  gap: 5px; width: 44px; height: 44px; flex-shrink: 0;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 50%; padding: 0;
+  transition: border-color .2s, background .2s;
 }
-.nav-hamburger:hover { border-color: var(--cyan); }
+.nav-hamburger:hover { border-color: var(--cyan); background: rgba(0,212,255,0.08); }
 .nav-hamburger span {
   display: block; width: 18px; height: 1.5px;
   background: var(--text); border-radius: 2px;
@@ -1135,9 +1136,9 @@ body.gallery-open #cursor-ring { display: none; }
 .mobile-overlay.open { opacity: 1; pointer-events: all; }
 
 @media (max-width: 768px) {
-  body { cursor: auto; }
-  #cursor, #cursor-ring { display: none; }
-  nav#nav { padding: .9rem 1.5rem; }
+  /* En pantalla chica la píldora sí ocupa el ancho: el logo va a la
+     izquierda y la hamburguesa al borde derecho, donde se la busca */
+  nav#nav { width: calc(100% - 1.4rem); max-width: none; gap: .5rem; }
   .nav-links { display: none; }
   .nav-cta { display: none; }
   .nav-hamburger { display: flex; }
