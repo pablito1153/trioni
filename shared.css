@@ -49,6 +49,7 @@
   --z-overlay:     499;
   --z-drawer:      500;
   --z-float:       600;
+  --z-trail:       700;
   --z-skip:       1000;
   --z-loader:     1100;
 }
@@ -111,6 +112,13 @@ body {
 
 /* ── STARS ───────────────────────────────────────────────── */
 #stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* Estela del puntero: va por encima de todo el contenido, así no la tapan
+   las secciones de fondo opaco. Con screen sólo aclara, nunca ensucia. */
+#trail {
+  position: fixed; inset: 0; z-index: var(--z-trail);
+  pointer-events: none; mix-blend-mode: screen;
+}
 
 /* ── SCROLL PROGRESS ─────────────────────────────────────── */
 /* Se anima con scaleX, no con width: width dispara layout en cada frame */

@@ -170,6 +170,119 @@ const TRIONI = (function () {
 })();
 
 
+/* ── ESTELA DEL PUNTERO ──────────────────────────────────────
+   Chispas que se emiten al mover el mouse y se apagan solas.
+   Vive en una capa por encima del contenido, así no la tapan las
+   secciones de fondo opaco (que era lo que cortaba el efecto de
+   las estrellas). El cursor del sistema sigue visible.
+
+   Emite por distancia recorrida, no por tiempo: quieto no dibuja
+   nada, y el bucle se apaga del todo cuando no quedan chispas.  */
+(function initTrail() {
+  const canvas = document.getElementById('trail');
+  if (!canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  const punteroFino = window.matchMedia('(pointer: fine)');
+
+  const VIDA = 550;   // ms que dura una chispa
+  const CADA = 12;    // px recorridos entre chispa y chispa
+  const TECHO = 140;  // máximo de chispas vivas a la vez
+
+  let W = 0, H = 0, dpr = 1;
+  let chispas = [], rafId = null;
+  let ux = null, uy = null, recorrido = 0;
+
+  const activo = () =>
+    punteroFino.matches && !TRIONI.pantallaChica() && !TRIONI.sinMovimiento();
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width  = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    canvas.style.width  = W + 'px';
+    canvas.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function emitir(x, y) {
+    if (chispas.length >= TECHO) return;
+    const ang = Math.random() * Math.PI * 2;
+    const vel = Math.random() * 0.22 + 0.04;
+    chispas.push({
+      x: x + (Math.random() - 0.5) * 7,
+      y: y + (Math.random() - 0.5) * 7,
+      vx: Math.cos(ang) * vel,
+      vy: Math.sin(ang) * vel - 0.06,   // deriva apenas hacia arriba
+      r: Math.random() * 1.5 + 0.7,
+      nace: performance.now(),
+    });
+  }
+
+  function loop() {
+    const ahora = performance.now();
+    ctx.clearRect(0, 0, W, H);
+
+    let vivas = 0;
+    for (const c of chispas) {
+      const k = 1 - (ahora - c.nace) / VIDA;
+      if (k <= 0) continue;
+      chispas[vivas++] = c;
+
+      c.x += c.vx; c.y += c.vy;
+      const e = k * k;                       // se apaga rápido sobre el final
+      const radio = c.r * (0.35 + e * 0.65);
+
+      ctx.beginPath();                        // halo
+      ctx.arc(c.x, c.y, radio * 3.4, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(0,212,255,${e * 0.13})`;
+      ctx.fill();
+
+      ctx.beginPath();                        // núcleo
+      ctx.arc(c.x, c.y, radio, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(160,240,255,${e * 0.92})`;
+      ctx.fill();
+    }
+    chispas.length = vivas;
+
+    if (vivas) rafId = requestAnimationFrame(loop);
+    else { rafId = null; ctx.clearRect(0, 0, W, H); }
+  }
+
+  function mover(e) {
+    if (!activo()) return;
+    const x = e.clientX, y = e.clientY;
+
+    if (ux !== null) {
+      recorrido += Math.hypot(x - ux, y - uy);
+      // Se acota por si el puntero salta (cambio de ventana, escritorio virtual)
+      let brotes = Math.min(Math.floor(recorrido / CADA), 4);
+      recorrido -= brotes * CADA;
+      while (brotes-- > 0) emitir(x, y);
+    }
+    ux = x; uy = y;
+
+    if (rafId === null && chispas.length) rafId = requestAnimationFrame(loop);
+  }
+
+  function apagar() {
+    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+    chispas.length = 0;
+    ux = uy = null; recorrido = 0;
+    ctx.clearRect(0, 0, W, H);
+  }
+
+  resize();
+  window.addEventListener('pointermove', mover, { passive: true });
+  window.addEventListener('resize', () => { resize(); apagar(); });
+  document.addEventListener('pointerleave', apagar);
+  window.addEventListener('blur', apagar);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) apagar(); });
+  TRIONI.onCambio(() => { if (!activo()) apagar(); });
+})();
+
+
 /* ── NAV: SCROLL SHRINK + PROGRESS BAR ──────────────────────
    El alto total se cachea: leerlo en cada evento de scroll
    forzaba un recálculo de layout sincrónico por evento.       */
