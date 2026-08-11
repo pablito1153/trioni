@@ -896,6 +896,11 @@ textarea[aria-invalid="true"]:focus { border-color: #ff6b6b; }
   place-content: center; align-items: center;
   justify-content: center; gap: .75rem 1.25rem;
 }
+/* El display:grid de arriba le gana al display:none que el navegador
+   aplica a un dialog cerrado, así que hay que reponerlo a mano: si no,
+   al cerrar la galería el diálogo queda visible al final del body. */
+.gallery-modal:not([open]) { display: none; }
+
 .gallery-modal::backdrop {
   background: rgba(4,7,12,0.88);
   backdrop-filter: blur(10px);
