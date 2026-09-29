@@ -188,13 +188,18 @@
             <p class="field-error" id="error-mensaje" role="alert" hidden></p>
           </div>
           <p class="form-req-note"><span class="req" aria-hidden="true">*</span> Campos obligatorios.</p>
-          <button type="submit" class="btn-submit" id="submit-btn">Enviar consulta →</button>
+          <div class="hp" aria-hidden="true"><label>No completar <input type="text" name="web" tabindex="-1" autocomplete="off" /></label></div>
+          <div class="form-actions">
+            <button type="submit" class="btn-submit" id="submit-btn">Enviar consulta →</button>
+            <button type="button" class="btn-submit btn-wa" id="wa-btn">Consultar por WhatsApp</button>
+          </div>
+          <p class="form-status" id="form-status" role="alert" hidden></p>
           <p class="form-note">Al enviar este formulario aceptás nuestra <a href="privacidad.html">política de privacidad</a>.</p>
         </form>
         <div id="success-msg" tabindex="-1" role="status">
           <div class="success-icon">✓</div>
           <h3>¡Mensaje enviado!</h3>
-          <p>Gracias por contactarnos. Te respondemos en menos de 2 horas.<br>También podés escribirnos directo por <a href="https://wa.me/5493525509152">WhatsApp</a>.</p>
+          <p>Gracias por contactarnos. Te respondemos en menos de 2 horas.</p>
         </div>
       </div>
 

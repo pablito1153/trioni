@@ -633,18 +633,59 @@ const TRIONI = (function () {
     });
   });
 
-  form.addEventListener('submit', e => {
-    e.preventDefault();
+  const v = n => (form[n] && form[n].value.trim()) || '';
+  const status = document.getElementById('form-status');
+  const enviar = document.getElementById('submit-btn');
+  const waBtn  = document.getElementById('wa-btn');
 
+  // Valida todo; si hay errores enfoca el primero y devuelve false
+  function validarTodo() {
     const fallos = Object.keys(campos).filter(n => !validarCampo(n));
-    if (fallos.length) {
-      const primero = campos[fallos[0]].el;
-      primero.focus();
-      primero.scrollIntoView({ block: 'center', behavior: TRIONI.sinMovimiento() ? 'auto' : 'smooth' });
-      return;
-    }
+    if (!fallos.length) return true;
+    const primero = campos[fallos[0]].el;
+    primero.focus();
+    primero.scrollIntoView({ block: 'center', behavior: TRIONI.sinMovimiento() ? 'auto' : 'smooth' });
+    return false;
+  }
 
-    const v = n => (form[n] && form[n].value.trim()) || '';
+  function mostrarEstado(msg) {
+    if (!status) return;
+    status.textContent = msg;
+    status.hidden = !msg;
+  }
+
+  // Opción 1: enviar por mail (Resend, vía /api/contact)
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!validarTodo()) return;
+
+    mostrarEstado('');
+    const textoOriginal = enviar.textContent;
+    enviar.disabled = true;
+    enviar.textContent = 'Enviando...';
+
+    try {
+      const r = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          nombre: v('nombre'), empresa: v('empresa'), email: v('email'),
+          tel: v('tel'), tipo: v('tipo'), mensaje: v('mensaje'), web: v('web'),
+        }),
+      });
+      if (!r.ok) throw new Error('http ' + r.status);
+      window.location.href = 'gracias-contacto';
+    } catch (err) {
+      enviar.disabled = false;
+      enviar.textContent = textoOriginal;
+      mostrarEstado('No pudimos enviar tu consulta. Probá de nuevo o escribinos por WhatsApp.');
+    }
+  });
+
+  // Opción 2: abrir WhatsApp con el mensaje armado
+  if (waBtn) waBtn.addEventListener('click', () => {
+    if (!validarTodo()) return;
+
     const lineas = [
       '👋 *Nueva consulta desde trioni.net*',
       '',
@@ -656,15 +697,7 @@ const TRIONI = (function () {
       '',
       `*Mensaje:*\n${v('mensaje')}`,
     ];
-
     const texto = lineas.filter(l => l !== null).join('\n');
-    const url   = 'https://wa.me/5493525509152?text=' + encodeURIComponent(texto);
-
-    form.style.display = 'none';
-    const ok = document.getElementById('success-msg');
-    if (ok) { ok.style.display = 'block'; ok.focus(); }
-
-    window.open(url, '_blank', 'noopener');
-    window.location.href = 'gracias-contacto.html';
+    window.open('https://wa.me/5493525509152?text=' + encodeURIComponent(texto), '_blank', 'noopener');
   });
 })();

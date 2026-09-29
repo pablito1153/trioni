@@ -660,6 +660,14 @@ textarea[aria-invalid="true"]:focus { border-color: #ff6b6b; }
 
 .form-req-note { font-size: .75rem; color: var(--muted); margin-bottom: .9rem; }
 
+.form-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: .4rem; }
+.form-actions .btn-submit { margin-top: 0; }
+.btn-submit.btn-wa { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn-submit.btn-wa:hover { background: transparent; border-color: var(--cyan); color: var(--cyan); box-shadow: none; }
+.btn-submit:disabled { opacity: .6; cursor: wait; transform: none; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-status { font-size: .85rem; color: #ff6b6b; text-align: center; margin-top: .8rem; }
+@media (max-width: 520px) { .form-actions { grid-template-columns: 1fr; } }
 .form-note { font-size: .75rem; color: var(--muted); text-align: center; margin-top: .9rem; }
 .form-note a { color: var(--cyan); text-decoration: none; }
 #success-msg { display: none; text-align: center; padding: 3rem 2rem; }
