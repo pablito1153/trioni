@@ -607,16 +607,20 @@ const TRIONI = (function () {
 
   const campos = {
     nombre:  { el: form.nombre,  msg: 'Necesitamos tu nombre para saber cómo dirigirnos a vos.' },
-    email:   { el: form.email,   msg: 'Necesitamos un email válido para poder responderte.' },
+    tel:     { el: form.tel,     msg: 'Necesitamos un número de WhatsApp válido para responderte.' },
+    email:   { el: form.email,   msg: 'Ese email no parece válido. Podés dejarlo vacío.', opcional: true },
     mensaje: { el: form.mensaje, msg: 'Contanos brevemente qué necesitás.' },
   };
 
   function errorDe(nombre) { return document.getElementById('error-' + nombre); }
 
   function validarCampo(nombre) {
-    const { el, msg } = campos[nombre];
+    const { el, msg, opcional } = campos[nombre];
     const box = errorDe(nombre);
-    const ok  = el.value.trim() !== '' && el.checkValidity();
+    const vacio = el.value.trim() === '';
+    let ok = opcional && vacio ? true : !vacio && el.checkValidity();
+    // WhatsApp: al menos 8 dígitos
+    if (nombre === 'tel' && ok) ok = el.value.replace(/\D/g, '').length >= 8;
 
     el.setAttribute('aria-invalid', ok ? 'false' : 'true');
     if (box) { box.textContent = ok ? '' : msg; box.hidden = ok; }
@@ -691,8 +695,8 @@ const TRIONI = (function () {
       '',
       `*Nombre:* ${v('nombre')}`,
       v('empresa') ? `*Empresa:* ${v('empresa')}` : null,
-      `*Email:* ${v('email')}`,
-      v('tel')  ? `*Teléfono:* ${v('tel')}`              : null,
+      `*WhatsApp:* ${v('tel')}`,
+      v('email') ? `*Email:* ${v('email')}`              : null,
       v('tipo') ? `*Tipo de proyecto:* ${v('tipo')}`     : null,
       '',
       `*Mensaje:*\n${v('mensaje')}`,

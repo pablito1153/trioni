@@ -28,7 +28,8 @@ module.exports = async function handler(req, res) {
   const tipo = v('tipo', 120);
   const mensaje = v('mensaje', 5000);
 
-  if (!nombre || !mensaje || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  const emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (!nombre || !mensaje || tel.replace(/\D/g, '').length < 8 || !emailOk) {
     return res.status(400).json({ ok: false, error: 'invalid' });
   }
 
@@ -38,8 +39,8 @@ module.exports = async function handler(req, res) {
   const filas = [
     ['Nombre', nombre],
     empresa && ['Empresa', empresa],
-    ['Email', email],
-    tel && ['Teléfono', tel],
+    ['WhatsApp', tel],
+    email && ['Email', email],
     tipo && ['Tipo de proyecto', tipo],
   ].filter(Boolean);
 
@@ -58,7 +59,7 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({
         from: process.env.CONTACT_FROM || 'Trioni Web <onboarding@resend.dev>',
         to: [process.env.CONTACT_TO || 'contacto@trioni.net'],
-        reply_to: email,
+        ...(email && { reply_to: email }),
         subject: `Nueva consulta de ${nombre}`,
         html,
         text,
