@@ -44,13 +44,25 @@ module.exports = async function handler(req, res) {
     tipo && ['Tipo de proyecto', tipo],
   ].filter(Boolean);
 
+  // Link directo al chat. Si escribieron 10 dígitos (sin país), asumimos Argentina móvil (549)
+  const digitos = tel.replace(/\D/g, '');
+  const waUrl = 'https://wa.me/' + (digitos.length === 10 ? '549' + digitos : digitos);
+
+  const valorHtml = (k, val) => {
+    if (k === 'Email') return `<a href="mailto:${esc(val)}">${esc(val)}</a>`;
+    if (k === 'WhatsApp') return `<a href="${waUrl}">${esc(val)}</a>`;
+    return esc(val);
+  };
+
   const html =
     '<h2>Nueva consulta desde trioni.net</h2>' +
-    filas.map(([k, val]) => `<p><strong>${k}:</strong> ${esc(val)}</p>`).join('') +
-    `<p><strong>Mensaje:</strong></p><p>${esc(mensaje).replace(/\n/g, '<br>')}</p>`;
+    filas.map(([k, val]) => `<p><strong>${k}:</strong> ${valorHtml(k, val)}</p>`).join('') +
+    `<p><strong>Mensaje:</strong></p><p>${esc(mensaje).replace(/\n/g, '<br>')}</p>` +
+    `<p style="margin-top:24px"><a href="${waUrl}" style="background:#25D366;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600">Responder por WhatsApp</a></p>`;
 
   const text =
-    filas.map(([k, val]) => `${k}: ${val}`).join('\n') + `\n\nMensaje:\n${mensaje}`;
+    filas.map(([k, val]) => `${k}: ${val}`).join('\n') +
+    `\n\nMensaje:\n${mensaje}\n\nResponder por WhatsApp: ${waUrl}`;
 
   try {
     const r = await fetch('https://api.resend.com/emails', {
@@ -60,7 +72,7 @@ module.exports = async function handler(req, res) {
         from: process.env.CONTACT_FROM || 'Trioni Web <onboarding@resend.dev>',
         to: [process.env.CONTACT_TO || 'contacto@trioni.net'],
         ...(email && { reply_to: email }),
-        subject: `Nueva consulta de ${nombre}`,
+        subject: `Nueva consulta de ${nombre}${tipo ? ' · ' + tipo : ''}`.replace(/[\r\n]+/g, ' '),
         html,
         text,
       }),
