@@ -29,7 +29,7 @@ module.exports = async function handler(req, res) {
   const mensaje = v('mensaje', 5000);
 
   const emailOk = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-  if (!nombre || !mensaje || tel.replace(/\D/g, '').length < 8 || !emailOk) {
+  if (!nombre || tel.replace(/\D/g, '').length < 8 || !emailOk) {
     return res.status(400).json({ ok: false, error: 'invalid' });
   }
 
@@ -57,12 +57,13 @@ module.exports = async function handler(req, res) {
   const html =
     '<h2>Nueva consulta desde trioni.net</h2>' +
     filas.map(([k, val]) => `<p><strong>${k}:</strong> ${valorHtml(k, val)}</p>`).join('') +
-    `<p><strong>Mensaje:</strong></p><p>${esc(mensaje).replace(/\n/g, '<br>')}</p>` +
+    (mensaje ? `<p><strong>Mensaje:</strong></p><p>${esc(mensaje).replace(/\n/g, '<br>')}</p>` : '') +
     `<p style="margin-top:24px"><a href="${waUrl}" style="background:#25D366;color:#fff;padding:10px 18px;border-radius:6px;text-decoration:none;font-weight:600">Responder por WhatsApp</a></p>`;
 
   const text =
     filas.map(([k, val]) => `${k}: ${val}`).join('\n') +
-    `\n\nMensaje:\n${mensaje}\n\nResponder por WhatsApp: ${waUrl}`;
+    (mensaje ? `\n\nMensaje:\n${mensaje}` : '') +
+    `\n\nResponder por WhatsApp: ${waUrl}`;
 
   try {
     const r = await fetch('https://api.resend.com/emails', {

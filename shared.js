@@ -609,7 +609,6 @@ const TRIONI = (function () {
     nombre:  { el: form.nombre,  msg: 'Necesitamos tu nombre para saber cómo dirigirnos a vos.' },
     tel:     { el: form.tel,     msg: 'Necesitamos un número de WhatsApp válido para responderte.' },
     email:   { el: form.email,   msg: 'Ese email no parece válido. Podés dejarlo vacío.', opcional: true },
-    mensaje: { el: form.mensaje, msg: 'Contanos brevemente qué necesitás.' },
   };
 
   function errorDe(nombre) { return document.getElementById('error-' + nombre); }
@@ -698,8 +697,7 @@ const TRIONI = (function () {
       `*WhatsApp:* ${v('tel')}`,
       v('email') ? `*Email:* ${v('email')}`              : null,
       v('tipo') ? `*Tipo de proyecto:* ${v('tipo')}`     : null,
-      '',
-      `*Mensaje:*\n${v('mensaje')}`,
+      v('mensaje') ? `\n*Mensaje:*\n${v('mensaje')}`     : null,
     ];
     const texto = lineas.filter(l => l !== null).join('\n');
     window.open('https://wa.me/5493525509152?text=' + encodeURIComponent(texto), '_blank', 'noopener');
