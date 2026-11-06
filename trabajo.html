@@ -7,10 +7,10 @@
   <link rel="icon" type="image/svg+xml" href="source/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio de Proyectos Web y Software | Casos de Éxito – TRIONI</title>
-  <meta name="description" content="Sitios web y software a medida desarrollados por TRIONI en Córdoba y todo el país. Resultados reales para negocios argentinos.">
+  <meta name="description" content="Sitios web institucionales y sistemas a medida (punto de venta, inventario, turnero, fidelización) desarrollados por TRIONI en Córdoba para negocios de todo el país.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./shared.css">
   <link rel="canonical" href="https://trioni.net/trabajo.html">
   <meta name="robots" content="index, follow">
@@ -31,6 +31,24 @@
   "name": "Portfolio – TRIONI",
   "description": "Sitios web y software a medida desarrollados por TRIONI en Córdoba y todo el país.",
   "url": "https://trioni.net/trabajo.html",
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Faci House", "url": "https://www.facihouse.com.ar"},
+      {"@type": "ListItem", "position": 2, "name": "Palettly", "url": "https://palettly.xyz"},
+      {"@type": "ListItem", "position": 3, "name": "FEHUSA", "url": "https://www.fehusa.com.ar"},
+      {"@type": "ListItem", "position": 4, "name": "Zoilo Industrial", "url": "https://www.zoiloindustrial.com.ar"},
+      {"@type": "ListItem", "position": 5, "name": "CC Módulos", "url": "https://www.ccmodulos.com.ar"},
+      {"@type": "ListItem", "position": 6, "name": "Estudio Martini", "url": "https://www.estudiomartiniarquitectura.com.ar"},
+      {"@type": "ListItem", "position": 7, "name": "COINBU", "url": "https://www.coinbu.com.ar"},
+      {"@type": "ListItem", "position": 8, "name": "PRAGA", "url": "https://praga.ar"},
+      {"@type": "ListItem", "position": 9, "name": "Gabriele Mocchiutti", "url": "https://gabrielemocchiutti.space"},
+      {"@type": "ListItem", "position": 10, "name": "NIVEL 1", "url": "https://www.nivel1.com.ar"},
+      {"@type": "ListItem", "position": 11, "name": "Ferreyra Constructora", "url": "https://ferreyraconstructora.com.ar"},
+      {"@type": "ListItem", "position": 12, "name": "Benessere", "url": "https://benesserenatural.com.ar"},
+      {"@type": "ListItem", "position": 13, "name": "NS ECOsalón", "url": "https://nsecosalon.com.ar"}
+    ]
+  },
   "breadcrumb": {
     "@type": "BreadcrumbList",
     "itemListElement": [
@@ -59,7 +77,7 @@
     <li><a href="nosotros.html">Nosotros</a></li>
     <li><a href="contacto.html">Contacto</a></li>
   </ul>
-  <a href="contacto.html" class="nav-cta">Hablá con nosotros</a>
+  <div class="nav-ctas"><a href="contacto.html" class="nav-cta">Formulario</a><a href="https://wa.me/5493525509152" class="nav-cta wa" target="_blank" rel="noopener">WhatsApp</a></div>
   <button class="nav-hamburger" id="nav-hamburger" aria-label="Menú">
     <span></span><span></span><span></span>
   </button>
@@ -78,306 +96,245 @@
     <li><a href="nosotros.html">Nosotros</a></li>
     <li><a href="contacto.html">Contacto</a></li>
   </ul>
-  <a href="contacto.html" class="mobile-cta">Hablá con nosotros →</a>
+  <a href="contacto.html" class="mobile-cta">Completar formulario</a>
+  <a href="https://wa.me/5493525509152" class="mobile-cta wa" target="_blank" rel="noopener">Escribir por WhatsApp</a>
 </div>
 <div class="mobile-overlay" id="mobile-overlay"></div>
 
 <main id="contenido">
 
 <!-- HERO -->
-<div class="page-header">
-  <div class="page-tag">Nuestro trabajo</div>
-  <h1>Proyectos que<br><span>hablan por nosotros.</span></h1>
-  <p>No prometemos, mostramos. Sitios web que ponen a un negocio online y sistemas a medida que le ordenan la operación por dentro.</p>
-</div>
+<section class="ph">
+  <div>
+    <h1>Proyectos que <span class="stk">hablan</span> por nosotros</h1>
+    <p class="ph-lead">Sitios web que ponen a un negocio online y sistemas a medida que le ordenan la operación por dentro. Cada uno hecho desde cero, para su caso.</p>
+    <div class="ph-ctas">
+      <a href="https://wa.me/5493525509152" data-wa="Hola Trioni, vi su portfolio y quiero algo así para mi negocio." class="btn-whatsapp"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.2-4.6-4.1-4.7-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Quiero algo así</a>
+      <a href="#proyectos" class="btn-ghost">Ver proyectos</a>
+    </div>
+    <div class="proof">
+      <div><b>9</b>sitios web</div>
+      <div><b>4</b>sistemas a medida</div>
+      <div><b>7 días</b>por sitio</div>
+    </div>
+  </div>
+  <div class="pila" aria-hidden="true">
+    <figure class="frame"><img src="source/img-fehusa.webp" alt="" width="1904" height="1080"></figure>
+    <figure class="frame"><img src="source/img-benessere.webp" alt="" width="1904" height="1080"></figure>
+    <figure class="frame"><img src="source/img-nsecosalon.webp" alt="" width="1904" height="1080" fetchpriority="high"></figure>
+  </div>
+</section>
 
-<!-- FILTROS -->
-<section id="proyectos">
+<!-- PROYECTOS -->
+<section id="proyectos" class="section-alt">
   <div class="container">
-    <div class="filters reveal">
+    <div class="filters" role="group" aria-label="Filtrar proyectos">
       <button class="filter-btn active" data-filter="all">Todos</button>
+      <button class="filter-btn" data-filter="software">Sistemas</button>
       <button class="filter-btn" data-filter="web">Sitios web</button>
-      <button class="filter-btn" data-filter="software">Software</button>
       <button class="filter-btn" data-filter="herramientas">Herramientas</button>
     </div>
+    <p class="sr-only" id="filtro-estado" aria-live="polite"></p>
 
-    <div class="projects-grid reveal">
+    <div class="projects-grid">
 
-      <!-- Faci House -->
-      <div class="project-card" data-category="web">
-        <a href="https://www.facihouse.com.ar" target="_blank" rel="noopener" class="project-thumb-link">
-          <div class="project-thumb screenshot-thumb">
-            <img src="source/img-facihouse.webp" alt="Faci House – sitio web" width="1902" height="1080" fetchpriority="high">
-            <span class="project-cat-badge">Institucional</span>
-            <span class="project-visit-badge">↗ Ver sitio</span>
-          </div>
-        </a>
-        <div class="project-info">
-          <div class="project-header">
-            <h3>Faci House</h3>
-            <span class="project-year">2026</span>
-          </div>
-          <p>Sitio institucional para empresa de construcción modular en Mar de Ajó, Buenos Aires. Incluye galería de proyectos, presupuestador online, sección de financiamiento, FAQ y ticker de novedades.</p>
+      <article class="pj" data-category="software">
+        <a class="pj-shot" href="https://nsecosalon.com.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-nsecosalon.webp" alt="" width="1904" height="1080" loading="lazy"></a>
+        <div class="pj-body">
+          <span class="pill">Sistema</span>
+          <h3>NS ECOsalón</h3>
+          <p>Peluquería femenina con turnero online, punto de venta, inventario, finanzas y ficha de clientas. Los turnos se recuerdan solos por WhatsApp.</p>
+          <a class="pj-link" href="https://nsecosalon.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de NS ECOsalón (abre en otra pestaña)</span></a>
         </div>
-      </div>
+      </article>
 
-      <!-- Palettly -->
-      <div class="project-card" data-category="herramientas">
-        <a href="https://palettly.xyz" target="_blank" rel="noopener" class="project-thumb-link">
-          <div class="project-thumb screenshot-thumb">
-            <img src="source/img-palettly.webp" alt="Palettly – herramientas de diseño" width="1905" height="1080" loading="lazy">
-            <span class="project-cat-badge">Herramientas</span>
-            <span class="project-visit-badge">↗ Ver sitio</span>
-          </div>
-        </a>
-        <div class="project-info">
-          <div class="project-header">
-            <h3>Palettly</h3>
-            <span class="project-year">2026</span>
-          </div>
-          <p>Portal de herramientas de diseño gráfico que corren 100% en el navegador. Extractor de paletas, generador de gradientes CSS, conversor de formatos de color y más.</p>
-          <p class="project-note">En construcción</p>
+      <article class="pj" data-category="software">
+        <a class="pj-shot" href="https://benesserenatural.com.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-benessere.webp" alt="" width="1904" height="1080" loading="lazy"></a>
+        <div class="pj-body">
+          <span class="pill">Sistema</span>
+          <h3>Benessere</h3>
+          <p>Almacén natural con punto de venta e inventario, Club Benessere para fidelizar clientes y email marketing para la comunidad.</p>
+          <a class="pj-link" href="https://benesserenatural.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de Benessere (abre en otra pestaña)</span></a>
         </div>
-      </div>
+      </article>
 
-      <!-- FEHUSA -->
-      <div class="project-card" data-category="web">
-        <a href="https://www.fehusa.com.ar" target="_blank" rel="noopener" class="project-thumb-link">
-          <div class="project-thumb screenshot-thumb">
-            <img src="source/img-fehusa.webp" alt="FEHUSA – sitio web" width="1904" height="1080" loading="lazy">
-            <span class="project-cat-badge">Institucional</span>
-            <span class="project-visit-badge">↗ Ver sitio</span>
+      <article class="pj" data-category="software">
+        <button type="button" class="pj-shot mock" data-gallery="nivel1" tabindex="-1" aria-hidden="true"><img src="source/app-nivel1/img-nivel1-1.webp" alt="" width="1254" height="1254" loading="lazy"><span class="shot-tag"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 22H4a2 2 0 0 1-2-2V6M22 13l-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18M10 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/></svg>3 capturas</span></button>
+        <div class="pj-body">
+          <span class="pill">Sistema</span>
+          <h3>NIVEL 1</h3>
+          <p>Café familiar con menú online y back office propio: punto de venta con mapa de mesas, comanda digital en cocina y fidelización por puntos.</p>
+          <div class="pj-foot">
+            <button type="button" class="pj-link" data-gallery="nivel1"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 22H4a2 2 0 0 1-2-2V6M22 13l-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18M10 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/></svg>Ver capturas</button>
+            <a class="pj-link" href="https://www.nivel1.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de NIVEL 1 (abre en otra pestaña)</span></a>
           </div>
-        </a>
-        <div class="project-info">
-          <div class="project-header">
-            <h3>FEHUSA</h3>
-            <span class="project-year">2026</span>
-          </div>
-          <p>Sitio institucional para estudio arquitectónico y empresa constructora tradicional. Diseño vanguardista con galería de proyectos, formulario de contacto y sección de preguntas frecuentes.</p>
         </div>
-      </div>
+      </article>
 
-      <!-- Zoilo Industrial -->
-      <div class="project-card" data-category="web">
-        <a href="https://www.zoiloindustrial.com.ar" target="_blank" rel="noopener" class="project-thumb-link">
-          <div class="project-thumb screenshot-thumb">
-            <img src="source/img-zoilo.webp" alt="Zoilo Industrial – sitio web" width="1884" height="1078" loading="lazy">
-            <span class="project-cat-badge">Institucional</span>
-            <span class="project-visit-badge">↗ Ver sitio</span>
+      <article class="pj" data-category="software">
+        <button type="button" class="pj-shot mock" data-gallery="app-entrenamientos" tabindex="-1" aria-hidden="true"><img src="source/app-entrenamientos/0m.webp" alt="" width="1254" height="1254" loading="lazy"><span class="shot-tag"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 22H4a2 2 0 0 1-2-2V6M22 13l-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18M10 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/></svg>2 capturas</span></button>
+        <div class="pj-body">
+          <span class="pill">Sistema</span>
+          <h3>APP de Entrenamientos y Antropometrías</h3>
+          <p>Para un preparador físico: el profesor carga rutinas y turnos de antropometría, y cada alumno registra su entrenamiento serie por serie.</p>
+          <div class="pj-foot">
+            <button type="button" class="pj-link" data-gallery="app-entrenamientos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 22H4a2 2 0 0 1-2-2V6M22 13l-1.296-1.296a2.41 2.41 0 0 0-3.408 0L11 18M10 8a2 2 0 1 0 4 0a2 2 0 1 0-4 0M8 2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z"/></svg>Ver capturas</button>
+            <span class="pj-meta"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2ZM7 11V7a5 5 0 0 1 10 0v4"/></svg>Proyecto privado</span>
           </div>
-        </a>
-        <div class="project-info">
-          <div class="project-header">
-            <h3>Zoilo Industrial</h3>
-            <span class="project-year">2026</span>
-          </div>
-          <p>Sitio institucional para empresa industrial. Presencia digital profesional con catálogo de productos y formulario de contacto.</p>
         </div>
-      </div>
+      </article>
 
-      <!-- CC Módulos -->
-      <div class="project-card" data-category="web">
-        <a href="https://www.ccmodulos.com.ar" target="_blank" rel="noopener" class="project-thumb-link">
-          <div class="project-thumb screenshot-thumb">
-            <img src="source/img-ccmodulos.webp" alt="CC Módulos – sitio web" width="1902" height="1080" loading="lazy">
-            <span class="project-cat-badge">Institucional</span>
-            <span class="project-visit-badge">↗ Ver sitio</span>
-          </div>
-        </a>
-        <div class="project-info">
-          <div class="project-header">
-            <h3>CC Módulos</h3>
-            <span class="project-year">2026</span>
-          </div>
-          <p>Sitio institucional para empresa de construcción modular. Catálogo de modelos, galería y formulario de contacto.</p>
+      <article class="pj" data-category="web">
+        <a class="pj-shot" href="https://www.facihouse.com.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-facihouse.webp" alt="" width="1902" height="1080" loading="lazy"></a>
+        <div class="pj-body">
+          <span class="pill web">Sitio web</span>
+          <h3>Faci House</h3>
+          <p>Construcción modular en Mar de Ajó, Buenos Aires. Galería de proyectos, presupuestador online, financiamiento y preguntas frecuentes.</p>
+          <a class="pj-link" href="https://www.facihouse.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de Faci House (abre en otra pestaña)</span></a>
         </div>
-      </div>
+      </article>
 
-      <!-- Estudio Martini -->
-      <div class="project-card" data-category="web">
-        <a href="https://www.estudiomartiniarquitectura.com.ar" target="_blank" rel="noopener" class="project-thumb-link">
-          <div class="project-thumb screenshot-thumb">
-            <img src="source/img-estudiomartini.webp" alt="Estudio Martini – sitio web" width="1903" height="1080" loading="lazy">
-            <span class="project-cat-badge">Institucional</span>
-            <span class="project-visit-badge">↗ Ver sitio</span>
-          </div>
-        </a>
-        <div class="project-info">
-          <div class="project-header">
-            <h3>Estudio Martini</h3>
-            <span class="project-year">2026</span>
-          </div>
-          <p>Sitio institucional para estudio de arquitectura. Galería de proyectos, servicios y formulario de contacto.</p>
+      <article class="pj" data-category="web">
+        <a class="pj-shot" href="https://www.fehusa.com.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-fehusa.webp" alt="" width="1904" height="1080" loading="lazy"></a>
+        <div class="pj-body">
+          <span class="pill web">Sitio web</span>
+          <h3>FEHUSA</h3>
+          <p>Estudio de arquitectura y constructora. Diseño vanguardista con galería de proyectos, formulario de contacto y preguntas frecuentes.</p>
+          <a class="pj-link" href="https://www.fehusa.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de FEHUSA (abre en otra pestaña)</span></a>
         </div>
-      </div>
+      </article>
 
-      <!-- COINBU -->
-      <div class="project-card" data-category="web">
-        <a href="https://www.coinbu.com.ar" target="_blank" rel="noopener" class="project-thumb-link">
-          <div class="project-thumb screenshot-thumb">
-            <img src="source/img-coinbu.webp" alt="COINBU – sitio web" width="1908" height="1075" loading="lazy">
-            <span class="project-cat-badge">Institucional</span>
-            <span class="project-visit-badge">↗ Ver sitio</span>
-          </div>
-        </a>
-        <div class="project-info">
-          <div class="project-header">
-            <h3>COINBU</h3>
-            <span class="project-year">2026</span>
-          </div>
-          <p>Sitio institucional para empresa de soluciones eléctricas e hídricas integrales en Córdoba. Casos de éxito, servicios técnicos y formulario de asesoramiento.</p>
+      <article class="pj" data-category="web">
+        <a class="pj-shot" href="https://www.estudiomartiniarquitectura.com.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-estudiomartini.webp" alt="" width="1904" height="1080" loading="lazy"></a>
+        <div class="pj-body">
+          <span class="pill web">Sitio web</span>
+          <h3>Estudio Martini</h3>
+          <p>Estudio de arquitectura. Galería de proyectos, servicios y formulario de contacto.</p>
+          <a class="pj-link" href="https://www.estudiomartiniarquitectura.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de Estudio Martini (abre en otra pestaña)</span></a>
         </div>
-      </div>
+      </article>
 
-      <!-- PRAGA -->
-      <div class="project-card" data-category="web">
-        <a href="https://praga.ar" target="_blank" rel="noopener" class="project-thumb-link">
-          <div class="project-thumb screenshot-thumb">
-            <img src="source/img-praga.webp" alt="PRAGA – sitio web" width="1400" height="789" loading="lazy">
-            <span class="project-cat-badge">Institucional</span>
-            <span class="project-visit-badge">↗ Ver sitio</span>
-          </div>
-        </a>
-        <div class="project-info">
-          <div class="project-header">
-            <h3>PRAGA</h3>
-            <span class="project-year">2026</span>
-          </div>
-          <p>Sitio institucional para oficina de proyectos de arquitectura en Neuquén. Galería de obras, actividad del estudio y formulario de contacto.</p>
+      <article class="pj" data-category="web">
+        <a class="pj-shot" href="https://praga.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-praga.webp" alt="" width="1400" height="789" loading="lazy"></a>
+        <div class="pj-body">
+          <span class="pill web">Sitio web</span>
+          <h3>PRAGA</h3>
+          <p>Oficina de proyectos de arquitectura en Neuquén. Galería de obras, actividad del estudio y formulario de contacto.</p>
+          <a class="pj-link" href="https://praga.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de PRAGA (abre en otra pestaña)</span></a>
         </div>
-      </div>
+      </article>
 
-      <!-- GABRIELE MOCCHIUTTI -->
-      <div class="project-card" data-category="web">
-        <a href="https://gabrielemocchiutti.space" target="_blank" rel="noopener" class="project-thumb-link">
-          <div class="project-thumb screenshot-thumb">
-            <img src="source/img-gabriele.webp" alt="Gabriele Mocchiutti – sitio web" width="1600" height="902" loading="lazy">
-            <span class="project-cat-badge">Institucional</span>
-            <span class="project-visit-badge">↗ Ver sitio</span>
-          </div>
-        </a>
-        <div class="project-info">
-          <div class="project-header">
-            <h3>Gabriele Mocchiutti</h3>
-            <span class="project-year">2026</span>
-          </div>
-          <p>Portfolio de un arquitecto italiano con galería de proyectos y presentación del estudio.</p>
+      <article class="pj" data-category="web">
+        <a class="pj-shot" href="https://ferreyraconstructora.com.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-ferreyraconstructora.webp" alt="" width="1897" height="1036" loading="lazy"></a>
+        <div class="pj-body">
+          <span class="pill web">Sitio web</span>
+          <h3>Ferreyra Constructora</h3>
+          <p>Empresa constructora con galería de obras, servicios y trayectoria, más contacto directo por WhatsApp.</p>
+          <a class="pj-link" href="https://ferreyraconstructora.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de Ferreyra Constructora (abre en otra pestaña)</span></a>
         </div>
-      </div>
+      </article>
 
-      <!-- NIVEL 1 - CAFÉ -->
-      <div class="project-card" data-category="software">
-        <div class="project-thumb screenshot-thumb mockup-thumb">
-          <img src="source/app-nivel1/img-nivel1-1.webp" alt="NIVEL 1 – menú online" width="1254" height="1254" loading="lazy">
-          <span class="project-cat-badge">Software</span>
-          <button class="gallery-trigger" data-gallery="nivel1" data-label="Ver galería" aria-label="Ver galería de NIVEL 1"></button>
+      <article class="pj" data-category="web">
+        <a class="pj-shot" href="https://www.coinbu.com.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-coinbu.webp" alt="" width="1908" height="1075" loading="lazy"></a>
+        <div class="pj-body">
+          <span class="pill web">Sitio web</span>
+          <h3>COINBU</h3>
+          <p>Soluciones eléctricas e hídricas integrales en Córdoba. Casos de éxito, servicios técnicos y formulario de asesoramiento.</p>
+          <a class="pj-link" href="https://www.coinbu.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de COINBU (abre en otra pestaña)</span></a>
         </div>
-        <div class="project-info">
-          <div class="project-header">
-            <h3>NIVEL 1</h3>
-            <span class="project-year">2026</span>
-          </div>
-          <p>Sistema a medida para un café familiar, con sitio de menú online y un back office propio: punto de venta con mapa de mesas, catálogo de productos y combos, impresión de comandas y comanda digital en cocina, usuarios con roles, y un sistema de fidelización por puntos para reclamar recompensas.</p>
-          <p style="font-size:.78rem; color:var(--muted); margin-top:.9rem; margin-bottom:0;">Menú online en <a href="https://www.nivel1.com.ar" target="_blank" rel="noopener" style="color:var(--cyan);">nivel1.com.ar</a></p>
-        </div>
-      </div>
+      </article>
 
-      <!-- FERREYRA CONSTRUCTORA -->
-      <div class="project-card" data-category="web">
-        <a href="https://ferreyraconstructora.com.ar" target="_blank" rel="noopener" class="project-thumb-link">
-          <div class="project-thumb screenshot-thumb">
-            <img src="source/img-ferreyraconstructora.webp" alt="Ferreyra Constructora – sitio web" width="1897" height="1036" loading="lazy">
-            <span class="project-cat-badge">Institucional</span>
-            <span class="project-visit-badge">↗ Ver sitio</span>
-          </div>
-        </a>
-        <div class="project-info">
-          <div class="project-header">
-            <h3>Ferreyra Constructora</h3>
-            <span class="project-year">2026</span>
-          </div>
-          <p>Sitio institucional para una empresa constructora, con galería de obras, servicios y trayectoria, más contacto directo por WhatsApp.</p>
+      <article class="pj" data-category="web">
+        <a class="pj-shot" href="https://www.zoiloindustrial.com.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-zoilo.webp" alt="" width="1884" height="1078" loading="lazy"></a>
+        <div class="pj-body">
+          <span class="pill web">Sitio web</span>
+          <h3>Zoilo Industrial</h3>
+          <p>Empresa industrial. Presencia profesional con catálogo de productos y formulario de contacto.</p>
+          <a class="pj-link" href="https://www.zoiloindustrial.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de Zoilo Industrial (abre en otra pestaña)</span></a>
         </div>
-      </div>
+      </article>
 
-      <!-- APP de Entrenamientos y Antropometrías -->
-      <div class="project-card" data-category="software">
-        <div class="project-thumb screenshot-thumb mockup-thumb">
-          <img src="source/app-entrenamientos/0m.webp" alt="APP de Entrenamientos y Antropometrías – panel del profesor" width="1254" height="1254" loading="lazy">
-          <span class="project-cat-badge">Software</span>
-          <button class="gallery-trigger" data-gallery="app-entrenamientos" data-label="Ver galería" aria-label="Ver galería de APP de Entrenamientos y Antropometrías"></button>
+      <article class="pj" data-category="web">
+        <a class="pj-shot" href="https://www.ccmodulos.com.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-ccmodulos.webp" alt="" width="1902" height="1080" loading="lazy"></a>
+        <div class="pj-body">
+          <span class="pill web">Sitio web</span>
+          <h3>CC Módulos</h3>
+          <p>Construcción modular. Catálogo de modelos, galería y formulario de contacto.</p>
+          <a class="pj-link" href="https://www.ccmodulos.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de CC Módulos (abre en otra pestaña)</span></a>
         </div>
-        <div class="project-info">
-          <div class="project-header">
-            <h3>APP de Entrenamientos y Antropometrías</h3>
-            <span class="project-year">2026</span>
-          </div>
-          <p>Sistema a medida para un preparador físico, con dos caras sobre la misma información: un panel donde el profesor carga rutinas, administra turnos de antropometría y sigue estadísticas, y una app donde cada alumno registra su entrenamiento serie por serie.</p>
-          <p class="project-private"><svg class="ico ico-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h12a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1ZM8 10V7a4 4 0 0 1 8 0v3"/></svg>Proyecto privado. Por acuerdo con el cliente no publicamos el acceso al sistema.</p>
-        </div>
-      </div>
+      </article>
 
-      <!-- Próximo proyecto -->
-      <div class="project-card project-cta-card" data-category="all">
-        <div class="project-thumb cta-thumb">
-          <div class="cta-plus">+</div>
-          <p>Tu proyecto podría estar acá</p>
+      <article class="pj" data-category="web">
+        <a class="pj-shot" href="https://gabrielemocchiutti.space" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-gabriele.webp" alt="" width="1600" height="902" loading="lazy"></a>
+        <div class="pj-body">
+          <span class="pill web">Sitio web</span>
+          <h3>Gabriele Mocchiutti</h3>
+          <p>Portfolio de un arquitecto italiano, con galería de proyectos y presentación del estudio.</p>
+          <a class="pj-link" href="https://gabrielemocchiutti.space" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de Gabriele Mocchiutti (abre en otra pestaña)</span></a>
         </div>
-        <div class="project-info">
-          <div class="project-header">
-            <h3>Tu negocio</h3>
-          </div>
-          <p>¿Necesitás presencia digital o tenés procesos internos que se pueden simplificar? Hablemos: la primera conversación no te cuesta nada.</p>
-          <div style="margin-top:1.5rem;">
-            <a href="contacto.html" class="btn-primary" style="font-size:.82rem; padding:.85rem 1.4rem;">Empezar mi proyecto →</a>
-          </div>
+      </article>
+
+      <article class="pj" data-category="herramientas">
+        <a class="pj-shot" href="https://palettly.xyz" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-palettly.webp" alt="" width="1905" height="1080" loading="lazy"></a>
+        <div class="pj-body">
+          <span class="pill tool">Herramienta</span>
+          <h3>Palettly</h3>
+          <p>Herramientas de diseño que corren 100% en el navegador: extractor de paletas, gradientes CSS y conversor de colores. En construcción.</p>
+          <a class="pj-link" href="https://palettly.xyz" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de Palettly (abre en otra pestaña)</span></a>
         </div>
-      </div>
+      </article>
+
+      <article class="pj pj-cta" data-category="all">
+        <h3>¿El próximo es el tuyo?</h3>
+        <p>Contanos qué necesitás y te respondemos con el precio el mismo día.</p>
+        <div class="row">
+          <a href="https://wa.me/5493525509152" data-wa="Hola Trioni, quiero que mi negocio sea su próximo proyecto." class="btn-whatsapp btn-sm">WhatsApp</a>
+          <a href="contacto.html" class="btn-ghost btn-sm">Formulario</a>
+        </div>
+      </article>
 
     </div>
   </div>
 </section>
 
-<!-- PROCESO RÁPIDO -->
-<section id="proceso-quick" class="section-alt">
+<!-- COMPROMISOS -->
+<section id="compromisos">
   <div class="container">
-    <h2 class="section-title">Cada proyecto, el mismo<br><span class="accent">compromiso.</span></h2>
-    <div class="proceso-quick-grid reveal">
-      <div class="pq-card">
-        <div class="pq-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM12 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg></div>
+    <h2 class="section-title">Cada proyecto, el mismo compromiso</h2>
+    <p class="section-sub">Lo que tienen en común todos los trabajos de esta página.</p>
+    <div class="compromisos">
+      <div>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM12 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>
         <h3>Entendemos tu negocio</h3>
-        <p>Antes de tocar una línea de código, entendemos quiénes son tus clientes, cómo trabaja tu equipo y qué querés lograr.</p>
+        <p>Antes de tocar una línea de código, vemos quiénes son tus clientes, cómo trabaja tu equipo y qué querés lograr.</p>
       </div>
-      <div class="pq-card">
-        <div class="pq-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 1 0-18c4.9 0 9 3.4 9 7.5 0 2.5-2.2 3.5-4 3.5h-1.8c-1.2 0-2.2 1-2.2 2.2 0 .5.2 1 .5 1.4.3.4.5.9.5 1.4 0 1.1-.9 2-2 2ZM7.5 12h.01M10 8h.01M14.5 8h.01"/></svg></div>
+      <div>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 1 0-18c4.9 0 9 3.4 9 7.5 0 2.5-2.2 3.5-4 3.5h-1.8c-1.2 0-2.2 1-2.2 2.2 0 .5.2 1 .5 1.4.3.4.5.9.5 1.4 0 1.1-.9 2-2 2ZM7.5 12h.01M10 8h.01M14.5 8h.01"/></svg>
         <h3>Todo a medida</h3>
-        <p>Nada de templates ni sistemas enlatados. Cada proyecto se construye para el caso que tiene enfrente.</p>
+        <p>Nada de plantillas ni sistemas enlatados. Cada proyecto se construye para el caso que tiene enfrente.</p>
       </div>
-      <div class="pq-card">
-        <div class="pq-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg></div>
+      <div>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg>
         <h3>Entregas que se ven</h3>
         <p>Sitios online en 7 días y software por etapas aprobadas. Nunca esperás hasta el final para ver el resultado.</p>
       </div>
-      <div class="pq-card">
-        <div class="pq-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M7 20v-6M12 20V6M17 20v-9"/></svg></div>
+      <div>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M7 20v-6M12 20V6M17 20v-9"/></svg>
         <h3>Resultados medibles</h3>
-        <p>Configuramos analytics para que veas exactamente cómo tu sitio impacta en tu negocio.</p>
+        <p>Configuramos analytics para que veas cómo tu sitio impacta en tu negocio.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CTA -->
-<section id="cta-trabajo">
-  <div class="container" style="text-align:center;">
-    <h2 class="section-title" style="max-width:600px; margin:0 auto 1rem;">
-      ¿Querés resultados<br><span class="accent">como estos?</span>
-    </h2>
-    <p style="color:var(--muted); max-width:440px; margin:0 auto 2.5rem; line-height:1.7;">Contanos tu proyecto hoy. Sin sorpresas, sin letra chica. Solo resultados.</p>
-    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
-      <a href="contacto.html" class="btn-primary">Quiero mi proyecto →</a>
-      <a href="nosotros.html" class="btn-ghost">Conocer al equipo</a>
+<!-- CIERRE -->
+<section class="cta-final">
+  <div class="container">
+    <h2>¿Querés resultados como estos?</h2>
+    <p>Contanos tu proyecto hoy. Te respondemos con el precio, claro y por escrito.</p>
+    <div class="row">
+      <a href="https://wa.me/5493525509152" data-wa="Hola Trioni, vi sus proyectos y quiero contarles el mío." class="btn-whatsapp">Escribir por WhatsApp</a>
+      <a href="contacto.html" class="btn-ghost">Completar formulario</a>
     </div>
   </div>
 </section>
@@ -389,7 +346,7 @@
   <div class="footer-grid">
     <div class="footer-brand">
       <div class="footer-logo"><svg class="logo-mark" viewBox="0 0 1064.1 611.57" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor"><path d="m1064.1.77v281.79c0,10.24-1.31,21.26-3.91,33.05-2.61,11.8-6.67,23.46-12.19,34.97-5.52,11.51-12.65,22.54-21.4,33.05-8.74,10.52-19.33,19.83-31.75,27.93-12.42,8.1-26.77,14.57-43.03,19.4-16.26,4.84-34.67,7.25-49.28,6.15l-452.23-.86.59-109.01,445.7.09c15.65,0,27.53-3.84,35.66-11.51,8.13-7.68,12.19-19.05,12.19-34.12V.77h119.65Z"/><polyline points="988.2 611.02 713.63 356.56 629.03 434.97 818.5 610.56"/><path d="m383.91,611.57h-119.69V110.88H0V0h871.33l.16,110.51-487.58.38v500.69"/></g></svg></div>
-      <p>Software a medida y desarrollo web en Córdoba, Argentina. Sistemas de gestión, apps nativas y sitios web con soporte 24/7.</p>
+      <p>Software a medida y desarrollo web en Córdoba, Argentina. Sistemas de gestión, webapps y sitios web con soporte 24/7.</p>
       <a href="https://instagram.com/trioninet" class="footer-social-btn">Instagram</a>
       <a href="https://wa.me/5493525509152" class="footer-social-btn">WhatsApp</a>
     </div>

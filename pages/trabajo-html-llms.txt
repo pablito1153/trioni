@@ -1,146 +1,161 @@
-# Portfolio de Proyectos Web | Casos de Éxito – TRIONI
+# Portfolio de Proyectos Web y Software | Casos de Éxito – TRIONI
 
-> Proyectos de diseño y desarrollo web realizados por TRIONI en Córdoba y todo el país. Resultados reales para negocios argentinos.
+> Sitios web institucionales y sistemas a medida (punto de venta, inventario, turnero, fidelización) desarrollados por TRIONI en Córdoba para negocios de todo el país.
 
-[](https://trioni.net/index.html)
+Fuente: https://trioni.net/trabajo.html
 
-*   [Servicios](https://trioni.net/index.html#servicios)
-*   [Nuestro trabajo](https://trioni.net/trabajo.html)
-*   [Nosotros](https://trioni.net/nosotros.html)
-*   [FAQ](https://trioni.net/index.html#faq)
-*   [Contacto](https://trioni.net/contacto.html)
+# Proyectos que hablan por nosotros
 
-[Hablá con nosotros](https://trioni.net/contacto.html)
+Sitios web que ponen a un negocio online y sistemas a medida que le ordenan la operación por dentro. Cada uno hecho desde cero, para su caso.
 
-Nuestro trabajo
+[Quiero algo así](https://wa.me/5493525509152) [Ver proyectos](https://trioni.net/trabajo.html#proyectos)
 
-# Proyectos que  
-hablan por nosotros.
+9 sitios web
 
-No prometemos, mostramos. Cada sitio que lanzamos es la prueba de que un negocio puede tener una presencia digital profesional sin costos iniciales.
+4 sistemas a medida
 
-TodosInstitucionalHerramientas
+7 días por sitio
 
-[
+Sistema
 
-![Faci House – sitio web](https://trioni.net/source/img-facihouse.png)Institucional↗ Ver sitio
+### NS ECOsalón
 
-](https://www.facihouse.com.ar/)
+Peluquería femenina con turnero online, punto de venta, inventario, finanzas y ficha de clientas. Los turnos se recuerdan solos por WhatsApp.
+
+[Ver sitio de NS ECOsalón](https://nsecosalon.com.ar)
+
+Sistema
+
+### Benessere
+
+Almacén natural con punto de venta e inventario, Club Benessere para fidelizar clientes y email marketing para la comunidad.
+
+[Ver sitio de Benessere](https://benesserenatural.com.ar)
+
+Sistema
+
+### NIVEL 1
+
+Café familiar con menú online y back office propio: punto de venta con mapa de mesas, comanda digital en cocina y fidelización por puntos.
+
+[Ver sitio de NIVEL 1](https://www.nivel1.com.ar)
+
+Sistema
+
+### APP de Entrenamientos y Antropometrías
+
+Para un preparador físico: el profesor carga rutinas y turnos de antropometría, y cada alumno registra su entrenamiento serie por serie.
+
+Proyecto privado
+
+Sitio web
 
 ### Faci House
 
-2026
+Construcción modular en Mar de Ajó, Buenos Aires. Galería de proyectos, presupuestador online, financiamiento y preguntas frecuentes.
 
-Sitio institucional para empresa de construcción modular en Mar de Ajó, Buenos Aires. Incluye galería de proyectos, presupuestador online, sección de financiamiento, FAQ y ticker de novedades.
+[Ver sitio de Faci House](https://www.facihouse.com.ar)
 
-Diseño responsivePresupuestador onlineGalería de proyectosSEO optimizadoHosting + SSL
-
-7dTiempo de entrega
-
-$0Inversión inicial
-
-[
-
-![Palettly – herramientas de diseño](https://trioni.net/source/img-palettly.png)Herramientas↗ Ver sitio
-
-](https://palettly.xyz/)
-
-### Palettly
-
-2026
-
-Portal de herramientas de diseño gráfico que corren 100% en el navegador. Extractor de paletas, generador de gradientes CSS, conversor de formatos de color y más.
-
-Web appHerramientas diseño100% browser-basedSin backend
-
-6+Herramientas
-
-$0Inversión inicial
-
-[
-
-![FEHUSA – sitio web](https://trioni.net/source/img-fehusa.png)Institucional↗ Ver sitio
-
-](https://www.fehusa.com.ar/)
+Sitio web
 
 ### FEHUSA
 
-2026
+Estudio de arquitectura y constructora. Diseño vanguardista con galería de proyectos, formulario de contacto y preguntas frecuentes.
 
-Sitio institucional para estudio arquitectónico y empresa constructora tradicional. Diseño vanguardista con galería de proyectos, formulario de contacto y sección de preguntas frecuentes.
+[Ver sitio de FEHUSA](https://www.fehusa.com.ar)
 
-Diseño vanguardistaGalería de proyectosFormulario de contactoFAQSEO optimizadoHosting + SSL
+Sitio web
 
-7dTiempo de entrega
+### Estudio Martini
 
-$0Inversión inicial
+Estudio de arquitectura. Galería de proyectos, servicios y formulario de contacto.
 
-+
+[Ver sitio de Estudio Martini](https://www.estudiomartiniarquitectura.com.ar)
 
-Tu proyecto podría estar acá
+Sitio web
 
-### Tu negocio
+### PRAGA
 
-¿Tenés un negocio o emprendimiento que necesita presencia digital? Hablemos. En 7 días tenés tu sitio online, sin costos iniciales.
+Oficina de proyectos de arquitectura en Neuquén. Galería de obras, actividad del estudio y formulario de contacto.
 
-[Empezar mi proyecto →](https://trioni.net/contacto.html)
+[Ver sitio de PRAGA](https://praga.ar)
 
-Cómo llegamos acá
+Sitio web
 
-## Cada proyecto, el mismo  
-compromiso.
+### Ferreyra Constructora
 
-🎯
+Empresa constructora con galería de obras, servicios y trayectoria, más contacto directo por WhatsApp.
+
+[Ver sitio de Ferreyra Constructora](https://ferreyraconstructora.com.ar)
+
+Sitio web
+
+### COINBU
+
+Soluciones eléctricas e hídricas integrales en Córdoba. Casos de éxito, servicios técnicos y formulario de asesoramiento.
+
+[Ver sitio de COINBU](https://www.coinbu.com.ar)
+
+Sitio web
+
+### Zoilo Industrial
+
+Empresa industrial. Presencia profesional con catálogo de productos y formulario de contacto.
+
+[Ver sitio de Zoilo Industrial](https://www.zoiloindustrial.com.ar)
+
+Sitio web
+
+### CC Módulos
+
+Construcción modular. Catálogo de modelos, galería y formulario de contacto.
+
+[Ver sitio de CC Módulos](https://www.ccmodulos.com.ar)
+
+Sitio web
+
+### Gabriele Mocchiutti
+
+Portfolio de un arquitecto italiano, con galería de proyectos y presentación del estudio.
+
+[Ver sitio de Gabriele Mocchiutti](https://gabrielemocchiutti.space)
+
+Herramienta
+
+### Palettly
+
+Herramientas de diseño que corren 100% en el navegador: extractor de paletas, gradientes CSS y conversor de colores. En construcción.
+
+[Ver sitio de Palettly](https://palettly.xyz)
+
+### ¿El próximo es el tuyo?
+
+Contanos qué necesitás y te respondemos con el precio el mismo día.
+
+[WhatsApp](https://wa.me/5493525509152) [Formulario](https://trioni.net/contacto.html)
+
+## Cada proyecto, el mismo compromiso
+
+Lo que tienen en común todos los trabajos de esta página.
 
 ### Entendemos tu negocio
 
-Antes de tocar una línea de código, entendemos quiénes son tus clientes y qué querés lograr.
+Antes de tocar una línea de código, vemos quiénes son tus clientes, cómo trabaja tu equipo y qué querés lograr.
 
-🎨
+### Todo a medida
 
-### Diseño a medida
+Nada de plantillas ni sistemas enlatados. Cada proyecto se construye para el caso que tiene enfrente.
 
-Nada de templates genéricos. Cada sitio refleja la identidad única de tu marca.
+### Entregas que se ven
 
-⚡
-
-### Lanzamiento en 7 días
-
-Velocidad sin sacrificar calidad. Con revisiones y tu aprobación en cada etapa.
-
-📊
+Sitios online en 7 días y software por etapas aprobadas. Nunca esperás hasta el final para ver el resultado.
 
 ### Resultados medibles
 
-Configuramos analytics para que veas exactamente cómo tu sitio impacta en tu negocio.
+Configuramos analytics para que veas cómo tu sitio impacta en tu negocio.
 
-Próximo proyecto
+## ¿Querés resultados como estos?
 
-## ¿Querés resultados  
-como estos?
+Contanos tu proyecto hoy. Te respondemos con el precio, claro y por escrito.
 
-Contanos tu proyecto hoy. Sin costos iniciales, sin sorpresas. Solo resultados.
-
-[Quiero mi sitio →](https://trioni.net/contacto.html)[Conocer al equipo](https://trioni.net/nosotros.html)
-
-Desarrollo web profesional en Córdoba, Argentina. Diseño, hosting, SSL y soporte 24/7. Sin inversión inicial.
-
-[Instagram](https://instagram.com/trioninet)[WhatsApp](https://wa.me/5493525509152)
-
-#### Navegación
-
-[Inicio](https://trioni.net/index.html)[Servicios](https://trioni.net/index.html#servicios)[Nuestro trabajo](https://trioni.net/trabajo.html)[Nosotros](https://trioni.net/nosotros.html)[Contacto](https://trioni.net/contacto.html)
-
-#### Legal
-
-[Política de privacidad](https://trioni.net/privacidad.html)[Términos de uso](https://trioni.net/terminos.html)
-
-#### Contacto
-
-[(+54) 3525 509152](https://wa.me/5493525509152)[contacto@trioni.net](mailto:contacto@trioni.net)[@trioninet](https://instagram.com/trioninet)Córdoba, Argentina
-
-©2026TRIONI. Todos los derechos reservados.Desarrollado con ♥ en Córdoba
-
-[](https://wa.me/5493525509152)
-
-Human readable version: https://trioni.net/trabajo.html
+[Escribir por WhatsApp](https://wa.me/5493525509152) [Completar formulario](https://trioni.net/contacto.html)

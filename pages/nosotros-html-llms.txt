@@ -1,124 +1,85 @@
-# Quiénes Somos | Equipo de Desarrollo Web en Córdoba – TRIONI
+# Quiénes Somos | Equipo de Software y Web en Córdoba – TRIONI
 
-> Somos TRIONI, un equipo de Córdoba apasionado por el desarrollo web. Conocé nuestra historia, valores y forma de trabajo.
+> Somos TRIONI, un equipo de Córdoba dedicado al desarrollo de software a medida y sitios web. Conocé nuestra historia, valores y forma de trabajo.
 
-[](https://trioni.net/index.html)
+Fuente: https://trioni.net/nosotros.html
 
-*   [Servicios](https://trioni.net/index.html#servicios)
-*   [Nuestro trabajo](https://trioni.net/trabajo.html)
-*   [Nosotros](https://trioni.net/nosotros.html)
-*   [FAQ](https://trioni.net/index.html#faq)
-*   [Contacto](https://trioni.net/contacto.html)
+# Un equipo que cree en lo que hace
 
-[Hablá con nosotros](https://trioni.net/contacto.html)
+Somos TRIONI, de Córdoba. Hacemos sitios web y software a medida porque creemos que toda empresa, grande o chica, merece herramientas digitales que funcionen de verdad.
 
-Sobre nosotros
-
-# Un equipo que cree en  
-lo que hace.
-
-Somos TRIONI. Un equipo joven de Córdoba apasionado por el desarrollo web, convencido de que toda empresa — grande o chica — merece una presencia digital que realmente funcione.
-
-Nuestra historia
-
-## Nacimos parasimplificar  
-lo digital.
-
-Vimos que demasiados negocios se quedaban fuera de internet por los costos iniciales y la complejidad técnica. Entonces creamos TRIONI: el modelo mas sencillo para que tu negocio tenga el sitio web que merece.
-
-Creemos que un buen sitio web no es un lujo, es la herramienta más poderosa que tiene un negocio hoy. Por eso trabajamos para que sea accesible, profesional y, sobre todo, que genere resultados reales.
-
-Somos de Córdoba, trabajamos con clientes de todo el país, y nos enorgullece ser los socios tecnológicos que muchos emprendedores y pymes necesitaban pero no encontraban.
+[Hablar con el equipo](https://wa.me/5493525509152) [Ver nuestro trabajo](https://trioni.net/trabajo.html)
 
 Nuestro norte
 
-### Democratizar el acceso a la web profesional
+## Democratizar el acceso a la tecnología profesional
 
-Sin barreras económicas. Sin tecnicismos innecesarios. Solo resultados.
+Sin barreras económicas, sin tecnicismos innecesarios. Herramientas que se usan todos los días y dan resultados.
 
-100%Código a medida
+14 proyectos en el portfolio
 
-100%Satisfacción cliente
+7 días para un sitio online
 
-7dTiempo de entrega
+2 hs para responderte
 
-24/7Soporte activo
+24/7 soporte activo
 
-Lo que nos mueve
+## De la web al software
 
-## Nuestrosvalores.
+Cómo pasamos de hacer sitios a ordenar negocios por dentro.
 
-No son palabras de manual. Son las cosas que guían cada decisión que tomamos.
+1
 
-🚀
+### Empezamos por la web
+
+Demasiados negocios se quedaban fuera de internet por los costos iniciales y la complejidad técnica. Armamos el modelo más simple para tener un sitio profesional, online en 7 días.
+
+2
+
+### Sumamos el software
+
+Los mismos clientes seguían manejando todo con planillas, papel y mensajes de WhatsApp. Así empezamos a hacer sistemas pensados para cómo trabaja cada empresa por dentro.
+
+3
+
+### Hoy, tu equipo técnico
+
+Trabajamos con negocios de todo el país, de la puerta para afuera y de la puerta para adentro, y seguimos a su lado después de la entrega.
+
+## Lo que guía cada decisión
+
+No son palabras de manual: son las reglas con las que trabajamos todos los días.
+
+### Honestidad antes que la venta
+
+Si tu problema se resuelve con una herramienta que ya existe, te lo decimos. Preferimos perder un proyecto antes que cobrarte por algo que no ibas a necesitar.
 
 ### Velocidad sin excusas
 
-7 días o menos para lanzar. No porque seamos rápidos: porque respetamos tu tiempo y entendemos que cada día sin sitio es un día de oportunidades perdidas.
-
-🤝
+Un sitio online en 7 días o menos, y software por etapas que usás antes de que esté terminado. No prometemos plazos que no vamos a cumplir.
 
 ### Transparencia total
 
-Sin letras chicas, sin costos ocultos, sin sorpresas. Lo que acordamos es lo que hacemos. Vos sabés en qué etapa estás en todo momento.
-
-🎯
+Sin letra chica, sin costos ocultos, sin sorpresas. Lo que acordamos es lo que hacemos, y siempre sabés en qué etapa está tu proyecto.
 
 ### Resultados sobre estética
 
-Un sitio tiene que ser lindo, sí. Pero sobre todo tiene que convertir. Diseñamos pensando en tus clientes, no en ganar premios de diseño.
-
-🔒
+Un sitio tiene que ser lindo, pero sobre todo tiene que convertir. Y un sistema tiene que usarse todos los días sin que nadie reniegue.
 
 ### Compromiso a largo plazo
 
-No somos una agencia que desaparece tras el lanzamiento. Somos tu equipo técnico permanente: estamos cuando nos necesitás, siempre.
-
-💡
-
-### Accesibilidad digital
-
-Creemos que la inversión inicial cero no debería ser un regalo — debería ser el estándar. El dinero que no gastás en arrancar lo invertís en hacer crecer tu negocio.
-
-❤️
+No desaparecemos después del lanzamiento. Somos tu equipo técnico permanente: estamos cuando nos necesitás.
 
 ### Hecho en Córdoba
 
-Orgullo local. Entendemos el mercado, el idioma y la cultura. Nos importa que los negocios de nuestra región prosperen — porque cuando ellos crecen, crecemos todos.
+Entendemos el mercado, el idioma y la forma de trabajar de acá. Cuando los negocios de la región crecen, crecemos todos.
 
-Nuestro manifiesto
+Creemos que la tecnología es el campo de juego más justo que existe. Una pyme puede competir con una gran empresa si tiene las herramientas correctas: una presencia digital que la muestre y un sistema que la haga funcionar. Nosotros las construimos.
 
-> "Creemos que internet es el campo de juego más justo que existe. Una pyme puede competir con una gran empresa si tiene la herramienta correcta. Esa herramienta es su sitio web. Nosotros la construimos."
+Equipo TRIONI
 
-— Equipo TRIONI
+## ¿Querés que seamos tu equipo digital?
 
-Trabajemos juntos
+Contanos tu proyecto. Es una conversación sin compromiso para ver si te podemos ayudar.
 
-## ¿Querés que seamos  
-tu equipodigital?
-
-Contanos tu proyecto. Sin compromisos, sin costos. Solo una conversación para ver si podemos ayudarte.
-
-[Contactar ahora →](https://trioni.net/contacto.html)[Ver nuestro trabajo](https://trioni.net/trabajo.html)
-
-Desarrollo web profesional en Córdoba, Argentina. Diseño, hosting, SSL y soporte 24/7. Sin inversión inicial.
-
-[Instagram](https://instagram.com/trioninet)[WhatsApp](https://wa.me/5493525509152)
-
-#### Navegación
-
-[Inicio](https://trioni.net/index.html)[Servicios](https://trioni.net/index.html#servicios)[Nuestro trabajo](https://trioni.net/trabajo.html)[Nosotros](https://trioni.net/nosotros.html)[Contacto](https://trioni.net/contacto.html)
-
-#### Legal
-
-[Política de privacidad](https://trioni.net/privacidad.html)[Términos de uso](https://trioni.net/terminos.html)
-
-#### Contacto
-
-[(+54) 3525 509152](https://wa.me/5493525509152)[contacto@trioni.net](mailto:contacto@trioni.net)[@trioninet](https://instagram.com/trioninet)Córdoba, Argentina
-
-©2026TRIONI. Todos los derechos reservados.Desarrollado con ♥ en Córdoba
-
-[](https://wa.me/5493525509152)
-
-Human readable version: https://trioni.net/nosotros.html
+[Escribir por WhatsApp](https://wa.me/5493525509152) [Completar formulario](https://trioni.net/contacto.html)

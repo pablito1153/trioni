@@ -10,7 +10,7 @@
   <meta name="description" content="La página que buscabas no existe o cambió de dirección. Volvé al inicio o escribinos y te ayudamos a encontrar lo que necesitás.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./shared.css">
   <meta name="robots" content="noindex, follow">
   <meta property="og:type" content="website">
@@ -36,7 +36,7 @@
     <li><a href="nosotros.html">Nosotros</a></li>
     <li><a href="contacto.html">Contacto</a></li>
   </ul>
-  <a href="contacto.html" class="nav-cta">Hablá con nosotros</a>
+  <div class="nav-ctas"><a href="contacto.html" class="nav-cta">Formulario</a><a href="https://wa.me/5493525509152" class="nav-cta wa" target="_blank" rel="noopener">WhatsApp</a></div>
   <button class="nav-hamburger" id="nav-hamburger" aria-label="Menú">
     <span></span><span></span><span></span>
   </button>
@@ -55,7 +55,8 @@
     <li><a href="nosotros.html">Nosotros</a></li>
     <li><a href="contacto.html">Contacto</a></li>
   </ul>
-  <a href="contacto.html" class="mobile-cta">Hablá con nosotros →</a>
+  <a href="contacto.html" class="mobile-cta">Completar formulario</a>
+  <a href="https://wa.me/5493525509152" class="mobile-cta wa" target="_blank" rel="noopener">Escribir por WhatsApp</a>
 </div>
 <div class="mobile-overlay" id="mobile-overlay"></div>
 
@@ -65,12 +66,12 @@
 
     <p class="error-code" aria-hidden="true">404</p>
 
-    <h1>Esta página no<br><span class="accent">existe.</span></h1>
+    <h1>Esta página <span class="stk">no existe</span></h1>
     <p class="error-lead">O cambió de dirección, o el enlace que seguiste tiene un error de tipeo. No es tu culpa y no se rompió nada: simplemente no hay nada en esta dirección.</p>
 
     <div class="error-actions">
-      <a href="index.html" class="btn-primary">Volver al inicio →</a>
-      <a href="contacto.html" class="btn-ghost">Escribinos qué buscabas</a>
+      <a href="index.html" class="btn-primary">Volver al inicio</a>
+      <a href="https://wa.me/5493525509152" data-wa="Hola Trioni, llegué a una página de la web que no existe. Estaba buscando: " class="btn-whatsapp">Preguntar por WhatsApp</a>
     </div>
 
     <nav class="error-map" aria-label="Secciones del sitio">
@@ -80,7 +81,7 @@
           <a href="software.html">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
             <span class="em-title">Software a medida</span>
-            <span class="em-desc">Sistemas de gestión, apps nativas y automatizaciones</span>
+            <span class="em-desc">Sistemas de gestión, webapps y automatizaciones</span>
           </a>
         </li>
         <li>
@@ -118,7 +119,7 @@
   <div class="footer-grid">
     <div class="footer-brand">
       <div class="footer-logo"><svg class="logo-mark" viewBox="0 0 1064.1 611.57" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor"><path d="m1064.1.77v281.79c0,10.24-1.31,21.26-3.91,33.05-2.61,11.8-6.67,23.46-12.19,34.97-5.52,11.51-12.65,22.54-21.4,33.05-8.74,10.52-19.33,19.83-31.75,27.93-12.42,8.1-26.77,14.57-43.03,19.4-16.26,4.84-34.67,7.25-49.28,6.15l-452.23-.86.59-109.01,445.7.09c15.65,0,27.53-3.84,35.66-11.51,8.13-7.68,12.19-19.05,12.19-34.12V.77h119.65Z"/><polyline points="988.2 611.02 713.63 356.56 629.03 434.97 818.5 610.56"/><path d="m383.91,611.57h-119.69V110.88H0V0h871.33l.16,110.51-487.58.38v500.69"/></g></svg></div>
-      <p>Software a medida y desarrollo web en Córdoba, Argentina. Sistemas de gestión, apps nativas y sitios web con soporte 24/7.</p>
+      <p>Software a medida y desarrollo web en Córdoba, Argentina. Sistemas de gestión, webapps y sitios web con soporte 24/7.</p>
       <a href="https://instagram.com/trioninet" class="footer-social-btn">Instagram</a>
       <a href="https://wa.me/5493525509152" class="footer-social-btn">WhatsApp</a>
     </div>

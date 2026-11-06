@@ -1,0 +1,255 @@
+# Software a Medida en Córdoba | Sistemas y Apps – TRIONI
+
+> Desarrollo de software a medida en Córdoba: webapps de gestión, turnos online, portales para clientes y automatización de procesos. Diagnóstico gratuito.
+
+Fuente: https://trioni.net/software.html
+
+# Tu negocio ya tiene procesos. Nosotros los volvemos software
+
+Sistemas hechos alrededor de cómo trabaja tu equipo, no plantillas genéricas a las que tenés que adaptarte. El diagnóstico inicial es gratis.
+
+[Pedir diagnóstico](https://wa.me/5493525509152) [¿Lo necesito?](https://trioni.net/software.html#dolores)
+
+Gratis diagnóstico inicial
+
+Por etapas lo usás antes del final
+
+Tuyo el código y los datos
+
+![Punto de venta de NIVEL 1 con mapa de mesas, comandas y caja](https://trioni.net/source/app-nivel1/img-nivel1-3.webp)
+
+En usoPunto de venta de NIVEL 1: mesas, comandas y caja.
+
+## ¿Cuántas de estas te pasan?
+
+Tocá las que reconozcas en tu negocio. No hace falta ser una empresa grande para necesitar un sistema: alcanza con que el desorden ya te cueste plata o tiempo.
+
+0 de 6 te pasan
+
+Tocá las que te pasan y armamos el pedido de diagnóstico.
+
+[Pedir diagnóstico](https://wa.me/5493525509152) [Mandar por formulario](https://trioni.net/contacto.html)
+
+El diagnóstico es gratis y no te compromete a nada.
+
+## Soluciones, no productos enlatados
+
+Cada proyecto arranca en blanco. Estas son las formas que más seguido termina tomando.
+
+[Ver sistemas en uso](https://trioni.net/software.html#casos)
+
+### Sistemas de gestión
+
+Clientes, stock, pedidos, turnos, caja y cobranzas en un solo lugar, con los permisos y las etapas que usa tu equipo.
+
+En uso en Benessere y NS ECOsalón
+
+### Portales para clientes
+
+Un acceso propio donde tus clientes consultan su estado, descargan documentación o cargan información sin tener que escribirte.
+
+En uso en la app del alumno de un preparador físico
+
+### Paneles y reportes
+
+Los números que mirás para decidir, actualizados solos. Sin exportar ni cruzar planillas a fin de mes.
+
+En uso en NIVEL 1 : facturación y ticket promedio
+
+### Automatizaciones
+
+Avisos, recordatorios, documentos y cargas de datos que se hacen solos, sin errores de tipeo.
+
+En uso en NS ECOsalón : recordatorios de turnos por WhatsApp
+
+### Integraciones
+
+Conectamos las herramientas que ya usás: facturación, medios de pago, mensajería y planillas. La información viaja sola.
+
+En uso en NIVEL 1 : pedidos del menú online por WhatsApp
+
+### Club de clientes
+
+Puntos, beneficios y recompensas para que tus clientes vuelvan, con avisos por mail o WhatsApp para no perder el contacto.
+
+En uso en Benessere y NIVEL 1
+
+## Nada arranca sin tu aprobación
+
+Un desarrollo a medida sale mal cuando nadie sabe qué se está construyendo. Por eso cerramos alcance, plazos y costo antes de escribir la primera línea de código.
+
+[Agendar diagnóstico](https://wa.me/5493525509152)
+
+1
+
+### Diagnóstico gratuito
+
+Vemos cómo trabajás hoy: qué se hace a mano, dónde se traba la información, qué te duele. Sin costo y sin compromiso.
+
+2
+
+### Relevamiento y propuesta
+
+Documentamos el proceso y te presentamos qué vamos a construir, en cuántas etapas, con qué plazos y a qué costo. Todo cerrado y por escrito.
+
+3
+
+### Diseño de la solución
+
+Antes de programar te mostramos cómo va a verse y funcionar. Es el momento más barato para cambiar de opinión, y lo aprovechamos.
+
+4
+
+### Desarrollo por etapas
+
+Construimos en entregas parciales que podés probar en serio. Nada de esperar meses para ver el resultado recién al final.
+
+5
+
+### Puesta en marcha y soporte
+
+Migramos tus datos, capacitamos a tu equipo y acompañamos los primeros meses de uso real, que son los que definen si el sistema se adopta.
+
+Sobre los plazos: a diferencia de los sitios web, un sistema a medida no tiene un plazo estándar. Lo definimos juntos en la etapa 2, con fechas por entrega.
+
+## Sistemas reales, en uso real
+
+Cuatro negocios que dejaron atrás las planillas y los mensajes sueltos.
+
+[Ver todo el portfolio](https://trioni.net/trabajo.html)
+
+[Ver sitio](https://nsecosalon.com.ar)
+
+Peluquería
+
+### NS ECOsalón
+
+Las clientas reservan su turno online y reciben el recordatorio por WhatsApp. Atrás, el salón maneja caja, inventario, finanzas y la ficha de cada clienta en el mismo sistema.
+
+* Turnero online
+
+* Recordatorios por WhatsApp
+
+* Punto de venta
+
+* Inventario
+
+* Finanzas
+
+* Ficha de clientas
+
+[nsecosalon.com.ar](https://nsecosalon.com.ar)
+
+[Ver sitio](https://benesserenatural.com.ar)
+
+Almacén natural
+
+### Benessere
+
+Punto de venta e inventario para el día a día, más Club Benessere: un programa de fidelidad para clientes, con email marketing para mantener el contacto con la comunidad.
+
+* Punto de venta
+
+* Inventario
+
+* Club de fidelidad
+
+* Email marketing
+
+[benesserenatural.com.ar](https://benesserenatural.com.ar)
+
+Café
+
+### NIVEL 1
+
+Menú online con pedidos por WhatsApp y un back office propio: punto de venta con mapa de mesas, comanda digital en cocina, combos y fidelización por puntos.
+
+* Menú online
+
+* Mapa de mesas
+
+* Comanda digital
+
+* Fidelización por puntos
+
+* Roles y permisos
+
+[nivel1.com.ar](https://www.nivel1.com.ar)
+
+Preparador físico
+
+### APP de Entrenamientos
+
+Dos caras sobre la misma información: el profesor carga rutinas, administra turnos de antropometría y sigue estadísticas; cada alumno ve el entrenamiento del día y lo registra serie por serie.
+
+* Rutinas por semana y día
+
+* Series, kilos y RPE
+
+* Turnos de antropometría
+
+* Estadísticas
+
+Proyecto privado
+
+## Tecnología estándar y sin ataduras
+
+Herramientas maduras y muy usadas. Si mañana querés que otro equipo siga el proyecto, va a encontrar algo conocido, no un invento nuestro.
+
+### Interfaz
+
+* React
+
+* Next.js
+
+* TypeScript
+
+* Tailwind CSS
+
+### Servidor y datos
+
+* Node.js
+
+* PostgreSQL
+
+* APIs REST
+
+* Autenticación y roles
+
+### Infraestructura y servicios
+
+* Vercel
+
+* Supabase
+
+* Resend
+
+* WhatsApp
+
+## Preguntas frecuentes
+
+Lo que más nos consultan antes de arrancar un desarrollo a medida.
+
+Sistemas de gestión, portales para clientes, paneles de control y reportes, automatizaciones e integraciones. Todo lo hacemos como webapps: se usan desde el navegador, en la compu o en el celular, sin instalar nada.
+
+No. Lo que analizamos es el proceso, no el rubro. Un taller, un consultorio, una distribuidora o un estudio profesional tienen problemas distintos pero la misma raíz: información dispersa y tareas manuales. Si tu proceso se puede describir, se puede sistematizar.
+
+Depende del alcance, y por eso no publicamos precios ni plazos fijos. El diagnóstico inicial es gratuito: analizamos tu proceso y te entregamos una propuesta con etapas, plazos y costos cerrados. Recién ahí decidís si avanzamos.
+
+Te lo decimos. A veces la solución no es desarrollar software sino reordenar un proceso o usar una herramienta que ya existe en el mercado. Preferimos ser honestos en la primera reunión antes que embarcarte en un desarrollo que no te va a devolver lo que invertiste.
+
+Sí. El software es tuyo y los datos también. No usamos licencias que te aten ni formatos cerrados: si algún día querés migrar o llevarte el proyecto, te entregamos el código y una exportación completa de la información.
+
+Seguimos siendo tu área técnica. Un sistema en uso siempre necesita ajustes: procesos que cambian, funciones nuevas, usuarios que se suman. Ofrecemos planes de soporte y evolución para que el software acompañe al negocio en lugar de quedar viejo.
+
+En general sí. Conectamos el sistema con planillas, facturación electrónica, medios de pago, mensajería o cualquier servicio que exponga una forma de integración. Es una de las preguntas que respondemos durante el diagnóstico, antes de comprometernos.
+
+¿Tu caso no está acá? Contanos tu proceso y te decimos si tiene solución.
+
+[Preguntar por WhatsApp](https://wa.me/5493525509152)
+
+## Contanos qué hacés a mano
+
+El diagnóstico no te cuesta nada ni te compromete. Si el proyecto no cierra, te lo decimos en la primera reunión.
+
+[Escribir por WhatsApp](https://wa.me/5493525509152) [Completar formulario](https://trioni.net/contacto.html)

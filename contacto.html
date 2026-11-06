@@ -10,7 +10,7 @@
   <meta name="description" content="Contactá a TRIONI por WhatsApp, email o Instagram. Respondemos en menos de 2 horas. Presupuesto sin costo para tu sitio web o sistema a medida.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./shared.css">
   <link rel="canonical" href="https://trioni.net/contacto.html">
   <meta name="robots" content="index, follow">
@@ -58,7 +58,7 @@
     <li><a href="nosotros.html">Nosotros</a></li>
     <li><a href="contacto.html">Contacto</a></li>
   </ul>
-  <a href="https://wa.me/5493525509152" class="nav-cta">WhatsApp</a>
+  <div class="nav-ctas"><a href="contacto.html" class="nav-cta">Formulario</a><a href="https://wa.me/5493525509152" class="nav-cta wa" target="_blank" rel="noopener">WhatsApp</a></div>
   <button class="nav-hamburger" id="nav-hamburger" aria-label="Menú">
     <span></span><span></span><span></span>
   </button>
@@ -77,135 +77,98 @@
     <li><a href="nosotros.html">Nosotros</a></li>
     <li><a href="contacto.html">Contacto</a></li>
   </ul>
-  <a href="contacto.html" class="mobile-cta">Hablá con nosotros →</a>
+  <a href="contacto.html" class="mobile-cta">Completar formulario</a>
+  <a href="https://wa.me/5493525509152" class="mobile-cta wa" target="_blank" rel="noopener">Escribir por WhatsApp</a>
 </div>
 <div class="mobile-overlay" id="mobile-overlay"></div>
 
 <main id="contenido">
-<div class="page-header">
-  <div class="page-tag">Contacto</div>
-  <h1>Hablemos de tu<br><span>proyecto.</span></h1>
-  <p>Sitio web, sistema a medida o simplemente una duda. Respondemos en menos de 2 horas.</p>
-</div>
+<div class="ct">
 
-<div class="main-pad">
-  <div class="container">
-    <div class="contact-layout reveal">
-
-      <!-- Info -->
-      <div class="contact-info">
-        <div class="info-card">
-          <div class="info-icon"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.7-4.8A8.5 8.5 0 1 1 21 11.5Z"/></svg></div>
-          <div>
-            <div class="info-label">WhatsApp</div>
-            <div class="info-val"><a href="https://wa.me/5493525509152">(+54) 3525 509152</a></div>
-            <div class="info-sub">Respuesta en menos de 2 horas</div>
-          </div>
-        </div>
-        <div class="info-card">
-          <div class="info-icon"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18v12H3zM3 6.5l9 6 9-6"/></svg></div>
-          <div>
-            <div class="info-label">Email</div>
-            <div class="info-val"><a href="mailto:contacto@trioni.net">contacto@trioni.net</a></div>
-            <div class="info-sub">Para consultas formales y presupuestos</div>
-          </div>
-        </div>
-        <div class="info-card">
-          <div class="info-icon"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1ZM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/></svg></div>
-          <div>
-            <div class="info-label">Instagram</div>
-            <div class="info-val"><a href="https://instagram.com/trioninet" target="_blank">@trioninet</a></div>
-            <div class="info-sub">Seguinos para ver nuestro trabajo</div>
-          </div>
-        </div>
-        <div class="info-card">
-          <div class="info-icon"><svg class="ico ico-sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg></div>
-          <div>
-            <div class="info-label">Ubicación</div>
-            <div class="info-val">Córdoba, Argentina</div>
-            <div class="info-sub">Trabajamos con clientes en todo el país</div>
-          </div>
-        </div>
-        <div class="response-badge">
-          <strong><svg class="ico ico-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></svg>Tiempo de respuesta garantizado</strong>
-          <p>Respondemos todos los mensajes en menos de 2 horas en horario laboral. Fines de semana en menos de 6 horas.</p>
-        </div>
-      </div>
-
-      <!-- Formulario -->
-      <div class="form-card">
-        <h2>Contanos sobre tu proyecto</h2>
-        <p>Contanos qué necesitás resolver. Si todavía no lo tenés claro, marcá «quiero asesorarme» y lo vemos juntos.</p>
-        <form id="contact-form" novalidate>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="nombre">Nombre <span class="req" aria-hidden="true">*</span></label>
-              <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required
-                     autocomplete="name" aria-describedby="error-nombre" />
-              <p class="field-error" id="error-nombre" role="alert" hidden></p>
-            </div>
-            <div class="form-group">
-              <label for="empresa">Empresa <span class="opt">(opcional)</span></label>
-              <input type="text" id="empresa" name="empresa" placeholder="Tu empresa" autocomplete="organization" />
-            </div>
-          </div>
-          <div class="form-row">
-            <div class="form-group">
-              <label for="email">Email <span class="opt">(opcional)</span></label>
-              <input type="email" id="email" name="email" placeholder="tu@email.com"
-                     autocomplete="email" inputmode="email" aria-describedby="error-email" />
-              <p class="field-error" id="error-email" role="alert" hidden></p>
-            </div>
-            <div class="form-group">
-              <label for="tel">WhatsApp <span class="req" aria-hidden="true">*</span></label>
-              <input type="tel" id="tel" name="tel" placeholder="+54 9 ..." required
-                     autocomplete="tel" inputmode="tel" aria-describedby="error-tel" />
-              <p class="field-error" id="error-tel" role="alert" hidden></p>
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="tipo">Tipo de proyecto <span class="opt">(opcional)</span></label>
-            <select id="tipo" name="tipo">
-              <option value="">Seleccioná una opción</option>
-              <optgroup label="Sitios web">
-                <option>Sitio web institucional</option>
-                <option>Landing page</option>
-                <option>Portal corporativo</option>
-                <option>Mantenimiento de sitio existente</option>
-              </optgroup>
-              <optgroup label="Software a medida">
-                <option>Webapp o sistema de gestión</option>
-                <option>App nativa (escritorio o móvil)</option>
-                <option>Automatización de procesos</option>
-                <option>Integración entre sistemas</option>
-                <option>No sé qué necesito, quiero asesorarme</option>
-              </optgroup>
-              <option>Otro</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="mensaje">Contanos tu proyecto <span class="opt">(opcional)</span></label>
-            <textarea id="mensaje" name="mensaje"
-                      placeholder="¿Qué necesitás resolver? Si es un sistema, contanos cómo hacés hoy ese proceso."></textarea>
-          </div>
-          <p class="form-req-note"><span class="req" aria-hidden="true">*</span> Campos obligatorios.</p>
-          <div class="hp" aria-hidden="true"><label>No completar <input type="text" name="web" tabindex="-1" autocomplete="off" /></label></div>
-          <div class="form-actions">
-            <button type="submit" class="btn-submit" id="submit-btn">Enviar consulta →</button>
-            <button type="button" class="btn-submit btn-wa" id="wa-btn">Consultar por WhatsApp</button>
-          </div>
-          <p class="form-status" id="form-status" role="alert" hidden></p>
-          <p class="form-note">Al enviar este formulario aceptás nuestra <a href="privacidad.html">política de privacidad</a>.</p>
-        </form>
-        <div id="success-msg" tabindex="-1" role="status">
-          <div class="success-icon">✓</div>
-          <h3>¡Mensaje enviado!</h3>
-          <p>Gracias por contactarnos. Te respondemos en menos de 2 horas.</p>
-        </div>
-      </div>
-
+  <div class="ct-intro">
+    <h1>Hablemos de tu <span class="stk">proyecto</span></h1>
+    <p class="ph-lead">Sitio web, sistema a medida o simplemente una duda. Te respondemos en menos de 2 horas.</p>
+    <div class="ct-wa">
+      <a href="https://wa.me/5493525509152" data-wa="Hola Trioni, quiero hacer una consulta." class="btn-whatsapp"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.2-4.6-4.1-4.7-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Escribir por WhatsApp</a>
+      <small>Es la vía más rápida.</small>
     </div>
   </div>
+
+  <div class="form-card">
+    <h2>O contanos por acá</h2>
+    <p>Dejanos tus datos y te escribimos. Si todavía no sabés qué necesitás, marcá «Quiero asesorarme» y lo vemos juntos.</p>
+    <form id="contact-form" novalidate>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="nombre">Nombre <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required
+                 autocomplete="name" aria-describedby="error-nombre" />
+          <p class="field-error" id="error-nombre" role="alert" hidden></p>
+        </div>
+        <div class="form-group">
+          <label for="tel">WhatsApp <span class="req" aria-hidden="true">*</span></label>
+          <input type="tel" id="tel" name="tel" placeholder="+54 9 ..." required
+                 autocomplete="tel" inputmode="tel" aria-describedby="error-tel" />
+          <p class="field-error" id="error-tel" role="alert" hidden></p>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="email">Email <span class="opt">(opcional)</span></label>
+          <input type="email" id="email" name="email" placeholder="tu@email.com"
+                 autocomplete="email" inputmode="email" aria-describedby="error-email" />
+          <p class="field-error" id="error-email" role="alert" hidden></p>
+        </div>
+        <div class="form-group">
+          <label for="empresa">Empresa <span class="opt">(opcional)</span></label>
+          <input type="text" id="empresa" name="empresa" placeholder="Tu empresa" autocomplete="organization" />
+        </div>
+      </div>
+      <fieldset class="chips-field">
+        <legend>¿Qué necesitás? <span class="opt">(opcional)</span></legend>
+        <div class="chip-opts">
+          <label class="chip-opt"><input type="radio" name="tipo" value="Sitio web"><span>Sitio web</span></label>
+          <label class="chip-opt"><input type="radio" name="tipo" value="Tienda online"><span>Tienda online</span></label>
+          <label class="chip-opt"><input type="radio" name="tipo" value="Sistema de gestión"><span>Sistema de gestión</span></label>
+          <label class="chip-opt"><input type="radio" name="tipo" value="Turnero online"><span>Turnero online</span></label>
+          <label class="chip-opt"><input type="radio" name="tipo" value="Club de clientes"><span>Club de clientes</span></label>
+          <label class="chip-opt"><input type="radio" name="tipo" value="Automatización"><span>Automatización</span></label>
+          <label class="chip-opt"><input type="radio" name="tipo" value="Quiero asesorarme"><span>Quiero asesorarme</span></label>
+        </div>
+      </fieldset>
+      <div class="form-group">
+        <label for="mensaje">Contanos tu proyecto <span class="opt">(opcional)</span></label>
+        <textarea id="mensaje" name="mensaje"
+                  placeholder="¿Qué necesitás resolver? Si es un sistema, contanos cómo hacés hoy ese proceso."></textarea>
+      </div>
+      <p class="form-req-note"><span class="req" aria-hidden="true">*</span> Campos obligatorios.</p>
+      <div class="hp" aria-hidden="true"><label>No completar <input type="text" name="web" tabindex="-1" autocomplete="off" /></label></div>
+      <div class="form-actions">
+        <button type="submit" class="btn-submit" id="submit-btn">Enviar consulta</button>
+        <button type="button" class="btn-submit btn-wa" id="wa-btn"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.2-4.6-4.1-4.7-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Enviar por WhatsApp</button>
+      </div>
+      <p class="form-status" id="form-status" role="alert" hidden></p>
+      <p class="form-note">Al enviar este formulario aceptás nuestra <a href="privacidad.html">política de privacidad</a>.</p>
+    </form>
+  </div>
+
+  <div class="ct-extra">
+    <ul class="canales">
+      <li><a href="mailto:contacto@trioni.net"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM22 7l-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><div><b>contacto@trioni.net</b><span>Para presupuestos y consultas formales</span></div></a></li>
+      <li><a href="https://instagram.com/trioninet" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5ZM16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37zM17.5 6.5h.01"/></svg><div><b>@trioninet</b><span>Lo último que hicimos</span></div></a></li>
+      <li><div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0M9 10a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg><div><b>Córdoba, Argentina</b><span>Trabajamos con clientes de todo el país</span></div></div></li>
+      <li><div><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0M12 6v6l4 2"/></svg><div><b>Respuesta en menos de 2 horas</b><span>En horario laboral. Fines de semana, en menos de 6.</span></div></div></li>
+    </ul>
+    <div class="despues">
+      <h2>Qué pasa después</h2>
+      <ol>
+        <li><div><b>Te respondemos</b>En menos de 2 horas, por WhatsApp o por mail.</div></li>
+        <li><div><b>Te pasamos el precio</b>Claro y por escrito. Si es un sistema, antes hacemos el diagnóstico gratis.</div></li>
+        <li><div><b>Arrancamos</b>Aprobás cada etapa y lo ves funcionando antes del final.</div></li>
+      </ol>
+    </div>
+  </div>
+
 </div>
 </main>
 
@@ -214,7 +177,7 @@
   <div class="footer-grid">
     <div class="footer-brand">
       <div class="footer-logo"><svg class="logo-mark" viewBox="0 0 1064.1 611.57" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor"><path d="m1064.1.77v281.79c0,10.24-1.31,21.26-3.91,33.05-2.61,11.8-6.67,23.46-12.19,34.97-5.52,11.51-12.65,22.54-21.4,33.05-8.74,10.52-19.33,19.83-31.75,27.93-12.42,8.1-26.77,14.57-43.03,19.4-16.26,4.84-34.67,7.25-49.28,6.15l-452.23-.86.59-109.01,445.7.09c15.65,0,27.53-3.84,35.66-11.51,8.13-7.68,12.19-19.05,12.19-34.12V.77h119.65Z"/><polyline points="988.2 611.02 713.63 356.56 629.03 434.97 818.5 610.56"/><path d="m383.91,611.57h-119.69V110.88H0V0h871.33l.16,110.51-487.58.38v500.69"/></g></svg></div>
-      <p>Software a medida y desarrollo web en Córdoba, Argentina. Sistemas de gestión, apps nativas y sitios web con soporte 24/7.</p>
+      <p>Software a medida y desarrollo web en Córdoba, Argentina. Sistemas de gestión, webapps y sitios web con soporte 24/7.</p>
       <a href="https://instagram.com/trioninet" class="footer-social-btn">Instagram</a>
       <a href="https://wa.me/5493525509152" class="footer-social-btn">WhatsApp</a>
     </div>
@@ -225,6 +188,7 @@
       <a href="software.html">Software</a>
       <a href="trabajo.html">Nuestro trabajo</a>
       <a href="nosotros.html">Nosotros</a>
+      <a href="contacto.html">Contacto</a>
     </div>
     <div class="footer-col">
       <h2>Legal</h2>
@@ -235,6 +199,7 @@
       <h2>Contacto</h2>
       <a href="https://wa.me/5493525509152">(+54) 3525 509152</a>
       <a href="mailto:contacto@trioni.net">contacto@trioni.net</a>
+      <a href="https://instagram.com/trioninet">@trioninet</a>
       <span class="footer-location">Córdoba, Argentina</span>
     </div>
   </div>

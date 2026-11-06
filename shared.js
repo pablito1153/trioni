@@ -575,10 +575,17 @@ const TRIONI = (function () {
    ============================================================ */
 (function initPortfolioFilter() {
   const buttons = document.querySelectorAll('.filter-btn');
-  const cards   = document.querySelectorAll('.project-card');
+  const cards   = [...document.querySelectorAll('.pj')];
   if (!buttons.length) return;
+  const estado = document.getElementById('filtro-estado');
+
+  // Cada filtro muestra cuántos proyectos tiene. La ficha de CTA
+  // (data-category="all") aparece siempre pero no cuenta.
+  const cuantos = f => cards.filter(c => c.dataset.category !== 'all' && (f === 'all' || c.dataset.category === f)).length;
 
   buttons.forEach(btn => {
+    const n = cuantos(btn.dataset.filter);
+    btn.insertAdjacentHTML('beforeend', `<span class="cnt" aria-hidden="true">${n}</span>`);
     btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
 
     btn.addEventListener('click', () => {
@@ -593,6 +600,7 @@ const TRIONI = (function () {
         const show = filter === 'all' || cat === filter || cat === 'all';
         card.classList.toggle('hidden', !show);
       });
+      if (estado) estado.textContent = n === 1 ? 'Se muestra 1 proyecto' : `Se muestran ${n} proyectos`;
     });
   });
 })();
@@ -702,4 +710,209 @@ const TRIONI = (function () {
     const texto = lineas.filter(l => l !== null).join('\n');
     window.open('https://wa.me/5493525509152?text=' + encodeURIComponent(texto), '_blank', 'noopener');
   });
+})();
+
+
+/* ── WHATSAPP CON MENSAJE ────────────────────────────────────
+   <a data-wa="texto"> se convierte en un link a WhatsApp con ese
+   mensaje ya escrito. El href del HTML queda como respaldo.     */
+const TRIONI_WA = '5493525509152';
+const waLink = texto => `https://wa.me/${TRIONI_WA}?text=${encodeURIComponent(texto)}`;
+document.querySelectorAll('[data-wa]').forEach(a => {
+  a.href = waLink(a.dataset.wa);
+  a.target = '_blank';
+  a.rel = 'noopener';
+});
+
+
+/* ── BARRA DE CONTACTO EN CELULAR ────────────────────────────
+   Formulario y WhatsApp siempre a un toque. Se agrega desde acá
+   para no repetir el mismo bloque en cada página; sólo en las que
+   tienen el nav del sitio (no en la página de links).          */
+(function initBarraMovil() {
+  if (!document.getElementById('nav')) return;
+  const bar = document.createElement('div');
+  bar.className = 'mbar';
+  const enContacto = /contacto(\.html)?$/.test(location.pathname);
+  bar.innerHTML =
+    (enContacto
+      ? '<a href="#contact-form" class="btn-ghost btn-sm">Formulario</a>'
+      : '<a href="contacto.html" class="btn-ghost btn-sm">Formulario</a>') +
+    `<a href="${waLink('Hola Trioni, vengo de la web.')}" target="_blank" rel="noopener" class="btn-whatsapp btn-sm">WhatsApp</a>`;
+  document.body.appendChild(bar);
+  document.body.classList.add('has-mbar');
+})();
+
+
+/* ── ENTRADA EN GRUPO ────────────────────────────────────────
+   Grillas con [data-stagger]: cada hijo entra con 60ms de diferencia,
+   una sola vez. Al terminar se le saca la clase para que vuelva el
+   hover rápido de la tarjeta. Con movimiento reducido no se oculta
+   nada, y sin JS tampoco (la clase la pone este código).        */
+(function initStagger() {
+  const grupos = document.querySelectorAll('[data-stagger]');
+  if (!grupos.length || TRIONI.sinMovimiento() || !('IntersectionObserver' in window)) return;
+
+  const obs = new IntersectionObserver((entries, o) => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const el = en.target;
+      el.classList.add('visible');
+      o.unobserve(el);
+      el.addEventListener('transitionend', function fin(ev) {
+        if (ev.target !== el || ev.propertyName !== 'opacity') return;
+        el.classList.remove('reveal-item', 'visible');
+        el.style.removeProperty('--d');
+        el.removeEventListener('transitionend', fin);
+      });
+    });
+  }, { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+
+  grupos.forEach(g => [...g.children].forEach((el, i) => {
+    el.classList.add('reveal-item');
+    el.style.setProperty('--d', (i * 60) + 'ms');
+    obs.observe(el);
+  }));
+})();
+
+
+/* ── ARMADOR DE PEDIDO (home) ────────────────────────────────
+   El visitante elige rubro, servicios y plazo; el ticket se arma
+   en vivo y el pedido sale por WhatsApp o pasa al formulario.
+   Si sólo pidió sitio web se muestra el precio publicado; con
+   cualquier otro servicio, presupuesto personalizado.          */
+(function initArmador() {
+  const root = document.getElementById('armador');
+  if (!root) return;
+
+  const lines   = root.querySelector('#arm-lines');
+  const precioW = root.querySelector('#price-web');
+  const precioC = root.querySelector('#price-custom');
+  const sendWa  = root.querySelector('#arm-wa');
+  const sendFrm = root.querySelector('#arm-form');
+  const tick = '<svg class="tick" viewBox="0 0 24 24" aria-label="incluido"><path d="M20 6 9 17l-5-5"/></svg>';
+
+  const state = { rubro: null, items: [], cuando: null };
+  let pedidoLleno = false;
+
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const mostrar = (el, on) => {
+    if (on) { el.removeAttribute('data-off'); el.removeAttribute('aria-hidden'); }
+    else    { el.setAttribute('data-off', ''); el.setAttribute('aria-hidden', 'true'); }
+  };
+
+  root.querySelectorAll('.arm-opts').forEach(g => {
+    const key = g.dataset.group, single = g.hasAttribute('data-single');
+    g.addEventListener('click', e => {
+      const b = e.target.closest('.arm-opt');
+      if (!b) return;
+      const on = b.getAttribute('aria-pressed') !== 'true';
+      const val = b.textContent.trim();
+      if (single) {
+        g.querySelectorAll('.arm-opt').forEach(o => o.setAttribute('aria-pressed', 'false'));
+        state[key] = on ? val : null;
+      } else {
+        state.items = on ? [...state.items, val] : state.items.filter(x => x !== val);
+      }
+      b.setAttribute('aria-pressed', String(on));
+      render();
+    });
+  });
+
+  sendWa.addEventListener('animationend', () => sendWa.classList.remove('nudge'));
+
+  function render() {
+    const rows = [];
+    if (state.rubro) rows.push(['Rubro', esc(state.rubro)]);
+    state.items.forEach(i => rows.push([esc(i), tick]));
+    if (state.cuando) rows.push(['Cuándo', esc(state.cuando)]);
+    lines.innerHTML = rows.length
+      ? rows.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')
+      : '<li class="empty">Tocá opciones a la izquierda</li>';
+
+    // Sólo sitio web (o nada elegido todavía): precio publicado. Otro servicio: a medida.
+    const aMedida = state.items.some(i => i !== 'Sitio web');
+    mostrar(precioW, !aMedida);
+    mostrar(precioC, aMedida);
+
+    // Golpe del botón sólo en el paso de "vacío" a "con algo"
+    const lleno = rows.length > 0;
+    if (lleno && !pedidoLleno) { sendWa.classList.remove('nudge'); void sendWa.offsetWidth; sendWa.classList.add('nudge'); }
+    pedidoLleno = lleno;
+
+    const msg = [
+      aMedida ? 'Hola Trioni, armé mi pedido en la web y quiero un presupuesto:' : 'Hola Trioni, armé mi pedido en la web:',
+      state.rubro && `Rubro: ${state.rubro}`,
+      state.items.length && `Necesito: ${state.items.join(', ')}`,
+      state.cuando && `Para: ${state.cuando}`,
+    ].filter(Boolean).join('\n');
+    sendWa.href = waLink(msg);
+    sendFrm.href = 'contacto.html?' + new URLSearchParams({ mensaje: msg });
+  }
+  render();
+})();
+
+
+/* ── FORMULARIO PRECARGADO ───────────────────────────────────
+   Si se llega desde el armador ("Mandar por formulario"), el
+   pedido aparece escrito en el campo del proyecto.             */
+(function prellenarContacto() {
+  const campo = document.getElementById('mensaje');
+  if (!campo || !document.getElementById('contact-form')) return;
+  const params = new URLSearchParams(location.search);
+  const msg = params.get('mensaje');
+  if (msg && !campo.value) {
+    const sinSaludo = msg.replace(/^Hola Trioni, /, '');
+    campo.value = sinSaludo.charAt(0).toUpperCase() + sinSaludo.slice(1);
+  }
+  // ?tipo=... deja marcado el chip de "¿Qué necesitás?"
+  const tipo = params.get('tipo');
+  if (tipo) {
+    const radio = [...document.querySelectorAll('input[name="tipo"]')].find(r => r.value === tipo);
+    if (radio) radio.checked = true;
+  }
+})();
+
+
+/* ── AUTODIAGNÓSTICO (software) ──────────────────────────────
+   El visitante marca las situaciones que reconoce. El contador,
+   la barra y el mensaje acompañan, y el pedido de diagnóstico
+   sale escrito con lo que marcó, por WhatsApp o por formulario. */
+(function initAutodiagnostico() {
+  const root = document.getElementById('autodiagnostico');
+  if (!root) return;
+
+  const opciones = [...root.querySelectorAll('.dolor')];
+  const numero   = root.querySelector('#dolor-n');
+  const texto    = root.querySelector('#dolor-msg');
+  const barra    = [...root.querySelectorAll('.dolor-bar i')];
+  const sendWa   = root.querySelector('#dolor-wa');
+  const sendFrm  = root.querySelector('#dolor-form');
+
+  const mensajes = [
+    'Tocá las que te pasan y armamos el pedido de diagnóstico.',
+    'Ya hay algo para ordenar. Muchas veces alcanza con un sistema chico.',
+    'Esto ya te cuesta tiempo todos los días. Un sistema a medida lo resuelve.',
+    'Tu negocio ya pide un sistema. Hablemos esta semana.',
+  ];
+
+  function render() {
+    const marcadas = opciones.filter(o => o.getAttribute('aria-pressed') === 'true');
+    const n = marcadas.length;
+    numero.textContent = n;
+    barra.forEach((b, i) => b.classList.toggle('on', i < n));
+    texto.textContent = mensajes[n === 0 ? 0 : n <= 2 ? 1 : n <= 4 ? 2 : 3];
+
+    const pedido = n
+      ? 'Hola Trioni, quiero un diagnóstico gratuito. En mi negocio pasa esto:\n' + marcadas.map(o => '- ' + o.dataset.corto).join('\n')
+      : 'Hola Trioni, quiero un diagnóstico gratuito para mi negocio.';
+    sendWa.href = waLink(pedido);
+    sendFrm.href = 'contacto.html?' + new URLSearchParams({ mensaje: pedido, tipo: 'Sistema de gestión' });
+  }
+
+  opciones.forEach(o => o.addEventListener('click', () => {
+    o.setAttribute('aria-pressed', String(o.getAttribute('aria-pressed') !== 'true'));
+    render();
+  }));
+  render();
 })();

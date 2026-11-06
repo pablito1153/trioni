@@ -1,6 +1,6 @@
 # Desarrollo de Software y Web a Medida en Córdoba | TRIONI
 
-> Desarrollamos software a medida y sitios web profesionales en Córdoba, Argentina. Webapps de gestión, apps nativas para Windows, macOS, Android e iOS, automatización de procesos y sitios web sin inversión inicial. Soporte 24/7.
+> Desarrollamos software a medida y sitios web profesionales en Córdoba, Argentina. Webapps de gestión, turnos online, automatización de procesos y sitios web sin inversión inicial. Soporte 24/7.
 
 ## Pages
 
@@ -8,7 +8,7 @@
 
 * [Software a Medida en Córdoba | Sistemas y Apps – TRIONI](https://trioni.net/software.html)
 
-* [Portfolio de Proyectos Web y Software | Casos de Éxito – TRIONI](https://trioni.net/trabajo.html)
+* [Portfolio de Proyectos Web y Software | Casos de Éxito – TRIONI](https://trioni.net/trabajo.html): sitios institucionales y sistemas a medida como Benessere (POS, inventario, fidelidad y email marketing) y NS ECOsalón (turnero, POS, finanzas y recordatorios por WhatsApp)
 
 * [Quiénes Somos | Equipo de Software y Web en Córdoba – TRIONI](https://trioni.net/nosotros.html)
 

@@ -10,7 +10,7 @@
   <meta name="description" content="Somos TRIONI, un equipo de Córdoba dedicado al desarrollo de software a medida y sitios web. Conocé nuestra historia, valores y forma de trabajo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./shared.css">
   <link rel="canonical" href="https://trioni.net/nosotros.html">
   <meta name="robots" content="index, follow">
@@ -31,7 +31,7 @@
   "name": "TRIONI",
   "url": "https://trioni.net",
   "logo": "https://trioni.net/source/favicon.svg",
-  "description": "Desarrollo de software a medida y sitios web profesionales en Córdoba, Argentina. Sistemas de gestión, apps nativas y presencia digital sin costos iniciales.",
+  "description": "Desarrollo de software a medida y sitios web profesionales en Córdoba, Argentina. Sistemas de gestión, webapps y presencia digital sin costos iniciales.",
   "telephone": "+5493525509152",
   "email": "contacto@trioni.net",
   "address": {
@@ -63,7 +63,7 @@
     <li><a href="nosotros.html">Nosotros</a></li>
     <li><a href="contacto.html">Contacto</a></li>
   </ul>
-  <a href="contacto.html" class="nav-cta">Hablá con nosotros</a>
+  <div class="nav-ctas"><a href="contacto.html" class="nav-cta">Formulario</a><a href="https://wa.me/5493525509152" class="nav-cta wa" target="_blank" rel="noopener">WhatsApp</a></div>
   <button class="nav-hamburger" id="nav-hamburger" aria-label="Menú">
     <span></span><span></span><span></span>
   </button>
@@ -82,120 +82,115 @@
     <li><a href="nosotros.html">Nosotros</a></li>
     <li><a href="contacto.html">Contacto</a></li>
   </ul>
-  <a href="contacto.html" class="mobile-cta">Hablá con nosotros →</a>
+  <a href="contacto.html" class="mobile-cta">Completar formulario</a>
+  <a href="https://wa.me/5493525509152" class="mobile-cta wa" target="_blank" rel="noopener">Escribir por WhatsApp</a>
 </div>
 <div class="mobile-overlay" id="mobile-overlay"></div>
 
 <main id="contenido">
 
 <!-- HERO -->
-<div class="page-header">
-  <div class="page-tag">Sobre nosotros</div>
-  <h1>Un equipo que cree en<br><span>lo que hace.</span></h1>
-  <p>Somos TRIONI. Un equipo joven de Córdoba que construye sitios web y software a medida, convencido de que toda empresa, grande o chica, merece herramientas digitales que realmente funcionen.</p>
-</div>
+<section class="ph">
+  <div>
+    <h1>Un equipo que cree en <span class="stk">lo que hace</span></h1>
+    <p class="ph-lead">Somos TRIONI, de Córdoba. Hacemos sitios web y software a medida porque creemos que toda empresa, grande o chica, merece herramientas digitales que funcionen de verdad.</p>
+    <div class="ph-ctas">
+      <a href="https://wa.me/5493525509152" data-wa="Hola Trioni, los conocí por la web y quiero contarles mi proyecto." class="btn-whatsapp"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.2-4.6-4.1-4.7-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Hablar con el equipo</a>
+      <a href="trabajo.html" class="btn-ghost">Ver nuestro trabajo</a>
+    </div>
+  </div>
+  <div class="norte">
+    <small>Nuestro norte</small>
+    <h2>Democratizar el acceso a la tecnología profesional</h2>
+    <p>Sin barreras económicas, sin tecnicismos innecesarios. Herramientas que se usan todos los días y dan resultados.</p>
+    <div class="datos">
+      <div><b>14</b>proyectos en el portfolio</div>
+      <div><b>7 días</b>para un sitio online</div>
+      <div><b>2 hs</b>para responderte</div>
+      <div><b>24/7</b>soporte activo</div>
+    </div>
+  </div>
+</section>
 
-<!-- QUIÉNES SOMOS -->
-<section id="quienes">
+<!-- HISTORIA -->
+<section id="historia" class="section-alt">
   <div class="container">
-    <div class="quienes-layout reveal">
-      <div class="quienes-text">
-        <h2 class="section-title">Nacimos para <span class="accent">simplificar</span><br>lo digital.</h2>
-        <p>Vimos que demasiados negocios se quedaban fuera de internet por los costos iniciales y la complejidad técnica. Entonces creamos TRIONI: el modelo mas sencillo para que tu negocio tenga el sitio web que merece.</p>
-        <p>Con el tiempo apareció el otro lado del problema. Los mismos clientes que ya tenían su sitio online seguían manejando la operación con planillas sueltas, papel y mensajes de WhatsApp. Así sumamos el desarrollo de software a medida: sistemas pensados para cómo trabaja cada empresa por dentro.</p>
-        <p>Creemos que la tecnología no es un lujo, es la herramienta más poderosa que tiene un negocio hoy, de la puerta para afuera y de la puerta para adentro. Por eso trabajamos para que sea accesible, profesional y, sobre todo, que genere resultados reales.</p>
-        <p>Somos de Córdoba, trabajamos con clientes de todo el país, y nos enorgullece ser los socios tecnológicos que muchos emprendedores y pymes necesitaban pero no encontraban.</p>
+    <div class="sec-head">
+      <div>
+        <h2 class="section-title">De la web al software</h2>
+        <p class="section-sub">Cómo pasamos de hacer sitios a ordenar negocios por dentro.</p>
       </div>
-      <div class="quienes-visual">
-        <div class="visual-card main-card">
-          <div class="vc-tag">Nuestro norte</div>
-          <h3>Democratizar el acceso a la tecnología profesional</h3>
-          <p>Sin barreras económicas. Sin tecnicismos innecesarios. Solo resultados.</p>
-        </div>
-        <div class="mini-cards">
-          <div class="mini-card">
-            <span class="mini-n">100%</span>
-            <span class="mini-l">Código a medida</span>
-          </div>
-          <div class="mini-card">
-            <span class="mini-n">100%</span>
-            <span class="mini-l">Satisfacción cliente</span>
-          </div>
-          <div class="mini-card">
-            <span class="mini-n">2</span>
-            <span class="mini-l">Líneas de trabajo</span>
-          </div>
-          <div class="mini-card">
-            <span class="mini-n">24/7</span>
-            <span class="mini-l">Soporte activo</span>
-          </div>
-        </div>
-      </div>
+    </div>
+    <div class="pasos" data-stagger>
+      <div class="paso"><b class="paso-num">1</b><div class="paso-box"><h3>Empezamos por la web</h3><p>Demasiados negocios se quedaban fuera de internet por los costos iniciales y la complejidad técnica. Armamos el modelo más simple para tener un sitio profesional, online en 7 días.</p></div></div>
+      <div class="paso"><b class="paso-num">2</b><div class="paso-box"><h3>Sumamos el software</h3><p>Los mismos clientes seguían manejando todo con planillas, papel y mensajes de WhatsApp. Así empezamos a hacer sistemas pensados para cómo trabaja cada empresa por dentro.</p></div></div>
+      <div class="paso"><b class="paso-num">3</b><div class="paso-box"><h3>Hoy, tu equipo técnico</h3><p>Trabajamos con negocios de todo el país, de la puerta para afuera y de la puerta para adentro, y seguimos a su lado después de la entrega.</p></div></div>
     </div>
   </div>
 </section>
 
 <!-- VALORES -->
-<section id="valores" class="section-alt">
+<section id="valores">
   <div class="container">
-    <h2 class="section-title">Nuestros <span class="accent">valores.</span></h2>
-    <p class="section-sub">No son palabras de manual. Son las cosas que guían cada decisión que tomamos.</p>
-    <div class="valores-grid reveal">
-      <div class="valor-card">
-        <div class="valor-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 1 9-9M12 12l5-3"/></svg></div>
-        <h3>Velocidad sin excusas</h3>
-        <p>Un sitio online en 7 días o menos, y software entregado por etapas que podés usar antes de que esté terminado. No prometemos plazos que no vamos a cumplir, pero tampoco te hacemos esperar de más.</p>
+    <div class="sec-head">
+      <div>
+        <h2 class="section-title">Lo que guía cada decisión</h2>
+        <p class="section-sub">No son palabras de manual: son las reglas con las que trabajamos todos los días.</p>
       </div>
-      <div class="valor-card">
-        <div class="valor-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z M12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg></div>
-        <h3>Transparencia total</h3>
-        <p>Sin letras chicas, sin costos ocultos, sin sorpresas. Lo que acordamos es lo que hacemos. Vos sabés en qué etapa estás en todo momento.</p>
-      </div>
-      <div class="valor-card">
-        <div class="valor-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM12 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg></div>
-        <h3>Resultados sobre estética</h3>
-        <p>Un sitio tiene que ser lindo, sí. Pero sobre todo tiene que convertir, y un sistema tiene que usarse todos los días sin que nadie reniegue. Diseñamos pensando en quien lo va a usar, no en ganar premios.</p>
-      </div>
-      <div class="valor-card">
-        <div class="valor-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 14.5 14.5 9.5M10.5 6.5 12 5a4.2 4.2 0 0 1 6 6l-1.5 1.5M13.5 17.5 12 19a4.2 4.2 0 0 1-6-6l1.5-1.5"/></svg></div>
-        <h3>Compromiso a largo plazo</h3>
-        <p>No somos una agencia que desaparece tras el lanzamiento. Somos tu equipo técnico permanente: estamos cuando nos necesitás, siempre.</p>
-      </div>
-      <div class="valor-card">
-        <div class="valor-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M7 21h10M5 8h14M5 8 2.5 14h5L5 8ZM19 8l-2.5 6h5L19 8Z"/></svg></div>
+    </div>
+    <div class="svc-grid" data-stagger>
+      <article class="svc is-cyan">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M7 21h10M5 8h14M5 8 2.5 14h5L5 8ZM19 8l-2.5 6h5L19 8Z"/></svg>
         <h3>Honestidad antes que la venta</h3>
-        <p>Si tu problema se resuelve con una herramienta que ya existe, te lo decimos. Preferimos perder un proyecto antes que cobrarte por desarrollar algo que no ibas a necesitar.</p>
-      </div>
-      <div class="valor-card">
-        <div class="valor-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg></div>
+        <p>Si tu problema se resuelve con una herramienta que ya existe, te lo decimos. Preferimos perder un proyecto antes que cobrarte por algo que no ibas a necesitar.</p>
+      </article>
+      <article class="svc">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 1 9-9M12 12l5-3"/></svg>
+        <h3>Velocidad sin excusas</h3>
+        <p>Un sitio online en 7 días o menos, y software por etapas que usás antes de que esté terminado. No prometemos plazos que no vamos a cumplir.</p>
+      </article>
+      <article class="svc">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z M12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg>
+        <h3>Transparencia total</h3>
+        <p>Sin letra chica, sin costos ocultos, sin sorpresas. Lo que acordamos es lo que hacemos, y siempre sabés en qué etapa está tu proyecto.</p>
+      </article>
+      <article class="svc">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 16.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM12 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"/></svg>
+        <h3>Resultados sobre estética</h3>
+        <p>Un sitio tiene que ser lindo, pero sobre todo tiene que convertir. Y un sistema tiene que usarse todos los días sin que nadie reniegue.</p>
+      </article>
+      <article class="svc">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.5 14.5 14.5 9.5M10.5 6.5 12 5a4.2 4.2 0 0 1 6 6l-1.5 1.5M13.5 17.5 12 19a4.2 4.2 0 0 1-6-6l1.5-1.5"/></svg>
+        <h3>Compromiso a largo plazo</h3>
+        <p>No desaparecemos después del lanzamiento. Somos tu equipo técnico permanente: estamos cuando nos necesitás.</p>
+      </article>
+      <article class="svc is-paper">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s7-5.3 7-11a7 7 0 1 0-14 0c0 5.7 7 11 7 11ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg>
         <h3>Hecho en Córdoba</h3>
-        <p>Orgullo local. Entendemos el mercado, el idioma y la cultura. Nos importa que los negocios de nuestra región prosperen, porque cuando ellos crecen, crecemos todos.</p>
-      </div>
+        <p>Entendemos el mercado, el idioma y la forma de trabajar de acá. Cuando los negocios de la región crecen, crecemos todos.</p>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- MANIFIESTO -->
-<section id="manifiesto" class="section-alt">
+<section class="manifiesto">
   <div class="container">
-    <div class="manifiesto-box reveal">
-      <div class="manifiesto-label">Nuestro manifiesto</div>
-      <blockquote>
-        "Creemos que la tecnología es el campo de juego más justo que existe. Una pyme puede competir con una gran empresa si tiene las herramientas correctas: una presencia digital que la muestre y un sistema que la haga funcionar. Nosotros las construimos."
-      </blockquote>
-      <div class="manifiesto-firma">— Equipo TRIONI</div>
-    </div>
+    <figure>
+      <blockquote><p>Creemos que la tecnología es el campo de juego más justo que existe. Una pyme puede competir con una gran empresa si tiene las herramientas correctas: una presencia digital que la muestre y un sistema que la haga funcionar. Nosotros las construimos.</p></blockquote>
+      <figcaption>Equipo TRIONI</figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- CTA -->
-<section id="cta-nosotros">
-  <div class="container" style="text-align:center;">
-    <h2 class="section-title" style="max-width:600px; margin:0 auto 1rem;">¿Querés que seamos<br>tu equipo <span class="accent">digital?</span></h2>
-    <p style="color:var(--muted); max-width:440px; margin:0 auto 2.5rem; line-height:1.7;">Contanos tu proyecto. Sin compromisos, sin costos. Solo una conversación para ver si podemos ayudarte.</p>
-    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
-      <a href="contacto.html" class="btn-primary">Contactar ahora →</a>
-      <a href="trabajo.html" class="btn-ghost">Ver nuestro trabajo</a>
+<!-- CIERRE -->
+<section class="cta-final">
+  <div class="container">
+    <h2>¿Querés que seamos tu equipo digital?</h2>
+    <p>Contanos tu proyecto. Es una conversación sin compromiso para ver si te podemos ayudar.</p>
+    <div class="row">
+      <a href="https://wa.me/5493525509152" data-wa="Hola Trioni, quiero que sean nuestro equipo digital." class="btn-whatsapp">Escribir por WhatsApp</a>
+      <a href="contacto.html" class="btn-ghost">Completar formulario</a>
     </div>
   </div>
 </section>
@@ -207,7 +202,7 @@
   <div class="footer-grid">
     <div class="footer-brand">
       <div class="footer-logo"><svg class="logo-mark" viewBox="0 0 1064.1 611.57" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor"><path d="m1064.1.77v281.79c0,10.24-1.31,21.26-3.91,33.05-2.61,11.8-6.67,23.46-12.19,34.97-5.52,11.51-12.65,22.54-21.4,33.05-8.74,10.52-19.33,19.83-31.75,27.93-12.42,8.1-26.77,14.57-43.03,19.4-16.26,4.84-34.67,7.25-49.28,6.15l-452.23-.86.59-109.01,445.7.09c15.65,0,27.53-3.84,35.66-11.51,8.13-7.68,12.19-19.05,12.19-34.12V.77h119.65Z"/><polyline points="988.2 611.02 713.63 356.56 629.03 434.97 818.5 610.56"/><path d="m383.91,611.57h-119.69V110.88H0V0h871.33l.16,110.51-487.58.38v500.69"/></g></svg></div>
-      <p>Software a medida y desarrollo web en Córdoba, Argentina. Sistemas de gestión, apps nativas y sitios web con soporte 24/7.</p>
+      <p>Software a medida y desarrollo web en Córdoba, Argentina. Sistemas de gestión, webapps y sitios web con soporte 24/7.</p>
       <a href="https://instagram.com/trioninet" class="footer-social-btn">Instagram</a>
       <a href="https://wa.me/5493525509152" class="footer-social-btn">WhatsApp</a>
     </div>
