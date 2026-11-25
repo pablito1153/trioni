@@ -579,13 +579,9 @@ const TRIONI = (function () {
   if (!buttons.length) return;
   const estado = document.getElementById('filtro-estado');
 
-  // Cada filtro muestra cuántos proyectos tiene. La ficha de CTA
-  // (data-category="all") aparece siempre pero no cuenta.
-  const cuantos = f => cards.filter(c => c.dataset.category !== 'all' && (f === 'all' || c.dataset.category === f)).length;
-
+  // Sin contadores a propósito: el portfolio es una selección, no la
+  // lista completa. La ficha de CTA (data-category="all") aparece siempre.
   buttons.forEach(btn => {
-    const n = cuantos(btn.dataset.filter);
-    btn.insertAdjacentHTML('beforeend', `<span class="cnt" aria-hidden="true">${n}</span>`);
     btn.setAttribute('aria-pressed', btn.classList.contains('active') ? 'true' : 'false');
 
     btn.addEventListener('click', () => {
@@ -600,7 +596,7 @@ const TRIONI = (function () {
         const show = filter === 'all' || cat === filter || cat === 'all';
         card.classList.toggle('hidden', !show);
       });
-      if (estado) estado.textContent = n === 1 ? 'Se muestra 1 proyecto' : `Se muestran ${n} proyectos`;
+      if (estado) estado.textContent = `Mostrando: ${btn.textContent.trim()}`;
     });
   });
 })();

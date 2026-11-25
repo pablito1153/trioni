@@ -760,7 +760,6 @@ footer { background: var(--bg); border-top: var(--b); padding: 4rem 2rem 2rem; z
 .filter-btn:hover { border-color: var(--text); }
 .filter-btn:active { transform: scale(.97); }
 .filter-btn.active { background: var(--cyan); color: #000; border-color: var(--text); box-shadow: 3px 3px 0 var(--text); }
-.filter-btn .cnt { min-width: 1.7em; padding: 0 .35rem; font-size: .8rem; font-weight: 700; text-align: center; border: 2px solid currentColor; border-radius: var(--r-pill); font-variant-numeric: tabular-nums; }
 
 .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
 .pj {
