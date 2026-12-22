@@ -95,6 +95,14 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "¿Trabajan con algún rubro en particular?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Lo que analizamos es el proceso, no el rubro. Un taller, un consultorio, una distribuidora o un estudio profesional tienen problemas distintos pero la misma raíz: información dispersa y tareas manuales. Si tu proceso se puede describir, se puede sistematizar."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "¿Cuáles son los servicios que ofrecen?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -161,6 +169,9 @@
   }
 ]
 </script>
+
+<link rel="preload" as="image" href="source/escenas/rubro-perro.webp">
+<link rel="stylesheet" href="inicio.css">
 <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
 <body>
@@ -223,136 +234,56 @@
 
 <main id="contenido">
 
-<!-- HERO + ARMADOR -->
-<section id="hero">
-  <div>
-    <h1 class="hero-title"><span class="w" style="--i:0">Armá</span> <span class="w" style="--i:1">tu</span> <span class="w" style="--i:2">proyecto</span> <span class="w" style="--i:3">en</span> <span class="stk">3 clics</span></h1>
-    <p class="hero-lead">Sitios web y sistemas a medida para tu negocio. Elegí qué necesitás, te mostramos el pedido armado y lo mandás por WhatsApp. Te respondemos con precio el mismo día.</p>
-    <a href="https://wa.me/5493525509152" data-wa="Hola Trioni, prefiero contarles directamente lo que necesito." class="btn-ghost">Prefiero contarlo yo</a>
-    <div class="proof">
-      <div><b>7 días</b>sitio online</div>
-      <div><b>Gratis</b>diagnóstico inicial</div>
-      <div><b>2 hs</b>para responderte</div>
+<!-- HERO -->
+<section id="hero" class="ini">
+  <div class="ini-escena" aria-hidden="true"><div class="ini-fondos"><img src="source/escenas/rubro-perro.webp" alt="" fetchpriority="high" width="1400" height="1280"></div></div>
+  <div class="ini-caja">
+    <div class="ini-texto">
+      <h1 class="hero-title">Lo tuyo, <br><span class="stk">hecho software</span></h1>
+      <p class="hero-lead">Webapps, tiendas online y sitios web para cualquier rubro, armados a tu manera. Escribí a qué te dedicás y mirá.</p>
     </div>
+    <div class="ini-cartel" aria-hidden="true"><div class="cartel">
+      <i class="cadena c1"></i><i class="cadena c2"></i>
+      <div class="tabla"><img src="source/escenas/cartel.webp" alt="" width="1080" height="320"><span class="nombre"><span>Veterinaria</span></span></div>
+      <div class="mods"></div></div></div>
+    <div class="ini-form">
+      <label for="rubro">¿A qué te dedicás?</label>
+      <input id="rubro" type="text" maxlength="34" autocomplete="off" autocapitalize="sentences" spellcheck="false" enterkeyhint="done" placeholder="Ej.: veterinaria, taller, distribuidora">
+      <div role="group" aria-labelledby="que"><h2 id="que">¿Qué querés resolver?</h2><div class="arm-opts"><button type="button" class="arm-opt" aria-pressed="false" data-n="vender">Vender online</button><button type="button" class="arm-opt" aria-pressed="false" data-n="turnos">Dar turnos</button><button type="button" class="arm-opt" aria-pressed="false" data-n="stock">Controlar stock</button><button type="button" class="arm-opt" aria-pressed="false" data-n="caja">Caja y cobros</button><button type="button" class="arm-opt" aria-pressed="false" data-n="clientes">Fidelizar clientes</button><button type="button" class="arm-opt" aria-pressed="false" data-n="equipo">Organizar al equipo</button><button type="button" class="arm-opt" aria-pressed="false" data-n="sitio">Un sitio web</button><button type="button" class="arm-opt" aria-pressed="false" data-n="otra">Otra cosa</button></div></div>
+      <div class="ini-precio" aria-live="polite">
+        <div data-p="nada"><strong>Diagnóstico inicial gratis</strong><p class="fine">Te decimos qué conviene y cuánto sale, por escrito.</p></div>
+        <div data-p="web" hidden><strong>Sitio web desde $80.000</strong><p class="fine">Precio por mes. Sin costo de desarrollo inicial. Opción de compra con pago único desde $200.000, con gestión de hosting y dominio incluida (su costo lo abona el cliente).</p></div>
+        <div data-p="medida" hidden><strong>Presupuesto personalizado</strong><p class="fine">El diagnóstico es gratis. Te pasamos la propuesta por escrito, con etapas, plazos y costo.</p></div>
+      </div>
+      <div class="ini-cta"><a id="ini-wa" class="btn-whatsapp" href="https://wa.me/5493525509152" target="_blank" rel="noopener"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.2-4.6-4.1-4.7-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Mandar por WhatsApp</a><a id="ini-frm" class="btn-ghost" href="contacto.html">Por formulario</a></div>
+    </div>
+    <button type="button" class="ini-pausa" aria-label="Pausar la rotación de rubros"><svg class="p1" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="14" y="4" width="4" height="16" rx="1" />  <rect x="6" y="4" width="4" height="16" rx="1" /></svg><svg class="p2" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="6 3 20 12 6 21 6 3" /></svg></button>
   </div>
-
-  <div class="armador" id="armador" aria-label="Armador de pedido">
-    <div>
-      <div class="arm-step">
-        <h3><span>1</span>¿Qué tenés?</h3>
-        <div class="arm-opts" data-group="rubro" data-single>
-          <button type="button" class="arm-opt" aria-pressed="false">Comercio</button>
-          <button type="button" class="arm-opt" aria-pressed="false">Gastronomía</button>
-          <button type="button" class="arm-opt" aria-pressed="false">Salud y belleza</button>
-          <button type="button" class="arm-opt" aria-pressed="false">Construcción</button>
-          <button type="button" class="arm-opt" aria-pressed="false">Servicios</button>
-          <button type="button" class="arm-opt" aria-pressed="false">Otro</button>
-        </div>
-      </div>
-      <div class="arm-step">
-        <h3><span>2</span>¿Qué necesitás?</h3>
-        <div class="arm-opts" data-group="items">
-          <button type="button" class="arm-opt" aria-pressed="false">Sitio web</button>
-          <button type="button" class="arm-opt" aria-pressed="false">Tienda online</button>
-          <button type="button" class="arm-opt" aria-pressed="false">Turnero</button>
-          <button type="button" class="arm-opt" aria-pressed="false">Punto de venta</button>
-          <button type="button" class="arm-opt" aria-pressed="false">Control de stock</button>
-          <button type="button" class="arm-opt" aria-pressed="false">Club de clientes</button>
-          <button type="button" class="arm-opt" aria-pressed="false">Recordatorios por WhatsApp</button>
-        </div>
-      </div>
-      <div class="arm-step">
-        <h3><span>3</span>¿Para cuándo?</h3>
-        <div class="arm-opts" data-group="cuando" data-single>
-          <button type="button" class="arm-opt" aria-pressed="false">Lo antes posible</button>
-          <button type="button" class="arm-opt" aria-pressed="false">Este mes</button>
-          <button type="button" class="arm-opt" aria-pressed="false">Estoy averiguando</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="ticket" aria-live="polite">
-      <h4>Tu pedido</h4>
-      <ul id="arm-lines"><li class="empty">Tocá opciones a la izquierda</li></ul>
-      <div class="price-stack">
-        <div class="price" id="price-web">
-          <small>Sitio web</small>
-          <strong>desde $80.000</strong>
-          <p class="fine">Precio por mes. Sin costo de desarrollo inicial. Opción de compra con pago único desde $200.000, con gestión de hosting y dominio incluida (su costo lo abona el cliente).</p>
-        </div>
-        <div class="price" id="price-custom" data-off aria-hidden="true">
-          <small>Tu pedido incluye desarrollo a medida</small>
-          <strong class="custom">Presupuesto personalizado</strong>
-          <p class="fine">Lo cotizamos por WhatsApp según lo que necesites. Mandanos el pedido y te respondemos con el precio el mismo día.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="arm-cta">
-      <a href="https://wa.me/5493525509152" id="arm-wa" class="btn-whatsapp" target="_blank" rel="noopener"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.2-4.6-4.1-4.7-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Mandar por WhatsApp</a>
-      <a href="contacto.html" id="arm-form" class="btn-primary">Mandar por formulario</a>
-    </div>
-  </div>
+  <template data-mod="vender"><div class="mod" data-n="vender"><div class="mod-caja"><div class="mod-tit"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="21" r="1" />  <circle cx="19" cy="21" r="1" />  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg><span>Tienda online</span></div><div class="mod-ui"><i class="foto"></i><i class="rayas"></i><b class="tag">Agregar</b></div></div></div></template><template data-mod="turnos"><div class="mod" data-n="turnos"><div class="mod-caja"><div class="mod-tit"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 2v4" />  <path d="M16 2v4" />  <rect width="18" height="18" x="3" y="4" rx="2" />  <path d="M3 10h18" />  <path d="m9 16 2 2 4-4" /></svg><span>Turnos</span></div><div class="mod-ui"><b class="hora">10:00</b><b class="hora si">10:30</b><b class="hora">11:00</b></div></div></div></template><template data-mod="stock"><div class="mod" data-n="stock"><div class="mod-caja"><div class="mod-tit"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />  <path d="M12 22V12" />  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />  <path d="m7.5 4.27 9 5.15" /></svg><span>Stock</span></div><div class="mod-ui"><i class="barra" style="--v:88%"></i><i class="barra" style="--v:62%"></i><i class="barra poco" style="--v:18%"></i><b class="tag">Reponer</b></div></div></div></template><template data-mod="caja"><div class="mod" data-n="caja"><div class="mod-caja"><div class="mod-tit"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg><span>Caja</span></div><div class="mod-ui"><b class="hora">Efectivo</b><b class="hora si">QR</b><b class="hora">Tarjeta</b></div></div></div></template><template data-mod="clientes"><div class="mod" data-n="clientes"><div class="mod-caja"><div class="mod-tit"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1" />  <path d="M12 8v13" />  <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" />  <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" /></svg><span>Club de clientes</span></div><div class="mod-ui"><i class="sello"></i><i class="sello"></i><i class="sello"></i><i class="sello"></i><i class="sello no"></i><b class="tag">Premio</b></div></div></div></template><template data-mod="equipo"><div class="mod" data-n="equipo"><div class="mod-caja"><div class="mod-tit"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />  <circle cx="9" cy="7" r="4" />  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />  <path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg><span>Equipo</span></div><div class="mod-ui"><i class="cara">A</i><i class="cara">M</i><i class="cara">J</i><i class="rayas"></i></div></div></div></template><template data-mod="sitio"><div class="mod" data-n="sitio"><div class="mod-caja"><div class="mod-tit"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" />  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />  <path d="M2 12h20" /></svg><span>Sitio web</span></div><div class="mod-ui"><span class="nav"><i></i><i></i><i></i><em data-rubro>Tu rubro</em></span></div></div></div></template><template data-mod="otra"><div class="mod" data-n="otra"><div class="mod-caja"><div class="mod-tit"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14" />  <path d="M12 5v14" /></svg><span>Lo que necesites</span></div><div class="mod-ui"><span class="hueco">Contanos y lo vemos</span></div></div></div></template>
 </section>
 
 <!-- SERVICIOS -->
-<section id="servicios">
-  <div class="container">
-    <div class="sec-head">
-      <div>
-        <h2 class="section-title">Todo lo que tu negocio necesita</h2>
-        <p class="section-sub">La presencia digital que te consigue clientes y el software que hace funcionar tu negocio por dentro.</p>
-      </div>
-      <a href="#hero" class="btn-primary">Armar mi pedido</a>
-    </div>
-    <div class="svc-grid" data-stagger>
-      <article class="svc is-cyan">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0ZM12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>
-        <h3>Sitio web</h3>
-        <p>Online en 7 días. Rápido en el celular, con WhatsApp, formulario, Google Maps, hosting, SSL y soporte incluidos.</p>
-        <a href="https://wa.me/5493525509152" data-wa="Hola Trioni, quiero un sitio web." class="btn-ghost btn-sm">Quiero uno</a>
-      </article>
-      <article class="svc is-paper">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 3h6v3H9zM8 4.5H6a2 2 0 0 0-2 2V20a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6.5a2 2 0 0 0-2-2h-2M8 11h8M8 15h5"/></svg>
-        <h3>Sistema de gestión</h3>
-        <p>Ventas, stock, caja y clientes en un solo lugar. Webapps y automatizaciones hechas para cómo trabajás vos.</p>
-        <a href="software.html" class="btn-ghost btn-sm">Ver cómo lo hacemos</a>
-      </article>
-      <article class="svc">
-        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 2v3M16 2v3M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 9h18M9 15l2 2 4-4"/></svg>
-        <h3>Turnos online</h3>
-        <p>Tus clientes reservan solos y reciben el recordatorio por WhatsApp. Menos ausencias, menos mensajes de ida y vuelta.</p>
-        <a href="https://wa.me/5493525509152" data-wa="Hola Trioni, quiero un turnero online." class="btn-primary btn-sm">Quiero uno</a>
-      </article>
-    </div>
-  </div>
-</section>
+<section id="servicios"><div class="container">
+  <div class="sec-head"><div><h2 class="section-title">Todo lo que tu negocio necesita</h2><p class="section-sub">Un sistema para trabajar mejor, una tienda para vender o un sitio para que te encuentren. Juntos o por separado.</p></div><a href="#hero" class="btn-primary">Armar mi pedido</a></div>
+  <div class="svc-grid" data-stagger>
+    <article class="svc is-cyan"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" />  <path d="M12 22V12" />  <path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7" />  <path d="m7.5 4.27 9 5.15" /></svg><h3>Sistema a medida</h3><p>Una webapp hecha para cómo trabajás: turnos, stock, caja, clientes, equipo o lo que pida tu rubro. Se usa desde la compu o el celular, sin instalar nada.</p><a href="software.html" class="btn-ghost btn-sm">Ver cómo lo hacemos</a></article>
+    <article class="svc is-paper"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="21" r="1" />  <circle cx="19" cy="21" r="1" />  <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></svg><h3>Tienda online</h3><p>Tus productos a la venta todo el día, con catálogo, carrito y medios de pago. Si también tenés sistema, comparten el mismo stock.</p><a href="https://wa.me/5493525509152" data-wa="Hola Trioni, quiero una tienda online." class="btn-ghost btn-sm">Quiero una</a></article>
+    <article class="svc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" />  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />  <path d="M2 12h20" /></svg><h3>Sitio web</h3><p>Online en 7 días, desde <b>$80.000</b>. Rápido en el celular, con WhatsApp, formulario, Google Maps, hosting, SSL y soporte incluidos.</p><p class="fine">Precio por mes. Sin costo de desarrollo inicial. Opción de compra con pago único desde $200.000, con gestión de hosting y dominio incluida (su costo lo abona el cliente).</p><a href="https://wa.me/5493525509152" data-wa="Hola Trioni, quiero un sitio web." class="btn-primary btn-sm">Quiero uno</a></article>
+  </div></div></section>
 
 <!-- TRABAJOS -->
-<section id="trabajos" class="section-alt">
-  <div class="container">
-    <div class="sec-head">
-      <h2 class="section-title">Ya lo hicimos para ellos</h2>
-      <a href="trabajo.html" class="btn-ghost">Ver todos</a>
-    </div>
-    <div class="work-grid" data-stagger>
-      <a class="work-card" href="https://nsecosalon.com.ar" target="_blank" rel="noopener"><div class="shot"><img src="source/img-nsecosalon.webp" alt="NS ECOsalón, turnero online" width="1904" height="1080" loading="lazy"></div><span class="pill">Sistema</span><h3>NS ECOsalón</h3><p>Turnero, caja, finanzas y recordatorios por WhatsApp.</p></a>
-      <a class="work-card" href="https://benesserenatural.com.ar" target="_blank" rel="noopener"><div class="shot"><img src="source/img-benessere.webp" alt="Benessere, almacén natural" width="1904" height="1080" loading="lazy"></div><span class="pill">Sistema</span><h3>Benessere</h3><p>Punto de venta, stock y Club Benessere.</p></a>
-      <a class="work-card" href="https://www.nivel1.com.ar" target="_blank" rel="noopener"><div class="shot"><img src="source/app-nivel1/img-nivel1-1.webp" alt="NIVEL 1, menú online" width="1254" height="1254" loading="lazy"></div><span class="pill">Sistema</span><h3>NIVEL 1</h3><p>Menú online, mesas y comandas.</p></a>
-      <a class="work-card" href="https://www.fehusa.com.ar" target="_blank" rel="noopener"><div class="shot"><img src="source/img-fehusa.webp" alt="FEHUSA, sitio web" width="1904" height="1080" loading="lazy"></div><span class="pill web">Sitio web</span><h3>FEHUSA</h3><p>Constructora en Córdoba.</p></a>
-      <a class="work-card" href="https://www.estudiomartiniarquitectura.com.ar" target="_blank" rel="noopener"><div class="shot"><img src="source/img-estudiomartini.webp" alt="Estudio Martini, sitio web" width="1904" height="1080" loading="lazy"></div><span class="pill web">Sitio web</span><h3>Estudio Martini</h3><p>Estudio de arquitectura.</p></a>
-      <a class="work-card" href="https://praga.ar" target="_blank" rel="noopener"><div class="shot"><img src="source/img-praga.webp" alt="PRAGA, sitio web" width="1400" height="789" loading="lazy"></div><span class="pill web">Sitio web</span><h3>PRAGA</h3><p>Oficina de arquitectura en Neuquén.</p></a>
-    </div>
-  </div>
-</section>
+<section id="trabajos" class="section-alt"><div class="container">
+  <div class="sec-head"><div><h2 class="section-title">Negocios que no se parecen en nada</h2><p class="section-sub">Cada uno trabaja a su manera, y lo que armamos se adapta a eso.</p></div><a href="trabajo.html" class="btn-ghost">Ver todos</a></div>
+  <div class="work-grid" data-stagger><a class="work-card" href="https://seveninternobrc.com.ar" target="_blank" rel="noopener"><div class="shot"><img src="source/img-seveninterno.webp" alt="" width="1904" height="1080" loading="lazy"></div><span class="pill">Club de rugby</span><h3>Seven Interno</h3><p>Fixture y resultados en vivo, votación y panel de la organización.</p></a><a class="work-card" href="https://www.nivel1.com.ar" target="_blank" rel="noopener"><div class="shot"><img src="source/app-nivel1/img-nivel1-1.webp" alt="" width="1254" height="1254" loading="lazy"></div><span class="pill">Café</span><h3>NIVEL 1</h3><p>Menú online, mesas, comandas y caja.</p></a><a class="work-card" href="trabajo.html"><div class="shot"><img src="source/app-entrenamientos/0m.webp" alt="" width="1254" height="1254" loading="lazy"></div><span class="pill">Preparador físico</span><h3>APP de Entrenamientos</h3><p>Rutinas, turnos de antropometría y registro de cada alumno.</p></a><a class="work-card" href="https://nsecosalon.com.ar" target="_blank" rel="noopener"><div class="shot"><img src="source/img-nsecosalon.webp" alt="" width="1904" height="1080" loading="lazy"></div><span class="pill">Peluquería</span><h3>NS ECOsalón</h3><p>Turnero, caja, finanzas y recordatorios por WhatsApp.</p></a><a class="work-card" href="https://benesserenatural.com.ar" target="_blank" rel="noopener"><div class="shot"><img src="source/img-benessere.webp" alt="" width="1904" height="1080" loading="lazy"></div><span class="pill">Almacén natural</span><h3>Benessere</h3><p>Punto de venta, stock y Club Benessere.</p></a><a class="work-card" href="https://www.facihouse.com.ar" target="_blank" rel="noopener"><div class="shot"><img src="source/img-facihouse.webp" alt="" width="1902" height="1080" loading="lazy"></div><span class="pill web">Casas modulares</span><h3>Faci House</h3><p>Sitio web con galería y presupuestador online.</p></a></div>
+  <p class="ini-otro">¿No ves el tuyo? <a href="#hero">Escribí tu rubro</a> y lo pensamos juntos.</p></div></section>
 
 <!-- CÓMO TRABAJAMOS -->
 <section id="como">
   <div class="container">
     <div class="sec-head"><h2 class="section-title">Cómo va la cosa</h2></div>
     <div class="pasos" data-stagger>
-      <div class="paso"><b class="paso-num">1</b><div class="paso-box"><h3>Armás tu pedido</h3><p>Con el armador de arriba o contándonos por WhatsApp. Tarda un minuto.</p></div></div>
-      <div class="paso"><b class="paso-num">2</b><div class="paso-box"><h3>Te pasamos el precio</h3><p>El mismo día, claro y por escrito. Sin letra chica escondida.</p></div></div>
+      <div class="paso"><b class="paso-num">1</b><div class="paso-box"><h3>Armás tu pedido</h3><p>Nos contás a qué te dedicás y qué querés resolver, acá arriba o por WhatsApp. Tarda un minuto.</p></div></div>
+      <div class="paso"><b class="paso-num">2</b><div class="paso-box"><h3>Te pasamos el precio</h3><p>Claro y por escrito. Un sitio web, el mismo día. Un sistema, después del diagnóstico gratis.</p></div></div>
       <div class="paso"><b class="paso-num">3</b><div class="paso-box"><h3>Lo ves funcionando</h3><p>Aprobás cada etapa, lo publicamos y te enseñamos a usarlo.</p></div></div>
     </div>
     <p class="pasos-note"><strong>Plazos:</strong> los sitios web salen online en 7 días o menos. El software a medida se entrega por etapas, con fechas acordadas en la propuesta.</p>
@@ -366,6 +297,10 @@
     <p class="section-sub">Todo lo que necesitás saber antes de empezar tu proyecto.</p>
     <div class="faq-wrap">
       <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-q"><span>¿Trabajan con algún rubro en particular?</span><span class="faq-icon">+</span></button>
+          <div class="faq-a"><div>No. Lo que analizamos es el proceso, no el rubro. Un taller, un consultorio, una distribuidora o un estudio profesional tienen problemas distintos pero la misma raíz: información dispersa y tareas manuales. Si tu proceso se puede describir, se puede sistematizar.</div></div>
+        </div>
         <div class="faq-item">
           <button class="faq-q"><span>¿Cuáles son los servicios que ofrecen?</span><span class="faq-icon">+</span></button>
           <div class="faq-a"><div>Trabajamos en dos líneas. Por un lado sitios web: institucionales, landing pages y portales corporativos, con hosting, SSL, dominio y soporte incluidos. Por el otro software a medida: webapps y sistemas de gestión, turnos online, portales para clientes y automatización de procesos internos.</div></div>
@@ -463,5 +398,6 @@
 
 
 <script src="./shared.js"></script>
+<script src="inicio.js"></script>
 </body>
 </html>

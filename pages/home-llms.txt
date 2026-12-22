@@ -4,103 +4,63 @@
 
 Fuente: https://trioni.net/
 
-# Armá tu proyecto en 3 clics
+# Lo tuyo, hecho software
 
-Sitios web y sistemas a medida para tu negocio. Elegí qué necesitás, te mostramos el pedido armado y lo mandás por WhatsApp. Te respondemos con precio el mismo día.
+Webapps, tiendas online y sitios web para cualquier rubro, armados a tu manera. Escribí a qué te dedicás y mirá.
 
-[Prefiero contarlo yo](https://wa.me/5493525509152)
+### ¿A qué te dedicás?
 
-7 días sitio online
+### ¿Qué querés resolver?
 
-Gratis diagnóstico inicial
+Vender online, dar turnos, controlar stock, caja y cobros, fidelizar clientes, organizar al equipo, un sitio web u otra cosa.
 
-2 hs para responderte
+Diagnóstico inicial gratis: te decimos qué conviene y cuánto sale, por escrito.
 
-### 1¿Qué tenés?
-
-### 2¿Qué necesitás?
-
-### 3¿Para cuándo?
-
-#### Tu pedido
-
-* Tocá opciones a la izquierda
-
-Sitio web desde $80.000
-
-Precio por mes. Sin costo de desarrollo inicial. Opción de compra con pago único desde $200.000, con gestión de hosting y dominio incluida (su costo lo abona el cliente).
-
-Tu pedido incluye desarrollo a medida Presupuesto personalizado
-
-Lo cotizamos por WhatsApp según lo que necesites. Mandanos el pedido y te respondemos con el precio el mismo día.
-
-[Mandar por WhatsApp](https://wa.me/5493525509152) [Mandar por formulario](https://trioni.net/contacto.html)
+[Mandar por WhatsApp](https://wa.me/5493525509152) [Por formulario](https://trioni.net/contacto.html)
 
 ## Todo lo que tu negocio necesita
 
-La presencia digital que te consigue clientes y el software que hace funcionar tu negocio por dentro.
+Un sistema para trabajar mejor, una tienda para vender o un sitio para que te encuentren. Juntos o por separado.
 
 [Armar mi pedido](https://trioni.net/#hero)
 
-### Sitio web
+### Sistema a medida
 
-Online en 7 días. Rápido en el celular, con WhatsApp, formulario, Google Maps, hosting, SSL y soporte incluidos.
-
-[Quiero uno](https://wa.me/5493525509152)
-
-### Sistema de gestión
-
-Ventas, stock, caja y clientes en un solo lugar. Webapps y automatizaciones hechas para cómo trabajás vos.
+Una webapp hecha para cómo trabajás: turnos, stock, caja, clientes, equipo o lo que pida tu rubro. Se usa desde la compu o el celular, sin instalar nada.
 
 [Ver cómo lo hacemos](https://trioni.net/software.html)
 
-### Turnos online
+### Tienda online
 
-Tus clientes reservan solos y reciben el recordatorio por WhatsApp. Menos ausencias, menos mensajes de ida y vuelta.
+Tus productos a la venta todo el día, con catálogo, carrito y medios de pago. Si también tenés sistema, comparten el mismo stock.
+
+[Quiero una](https://wa.me/5493525509152)
+
+### Sitio web
+
+Online en 7 días, desde $80.000. Rápido en el celular, con WhatsApp, formulario, Google Maps, hosting, SSL y soporte incluidos.
+
+Precio por mes. Sin costo de desarrollo inicial. Opción de compra con pago único desde $200.000, con gestión de hosting y dominio incluida (su costo lo abona el cliente).
 
 [Quiero uno](https://wa.me/5493525509152)
 
-## Ya lo hicimos para ellos
+## Negocios que no se parecen en nada
+
+Cada uno trabaja a su manera, y lo que armamos se adapta a eso.
 
 [Ver todos](https://trioni.net/trabajo.html)
 
-[![NS ECOsalón, turnero online](https://trioni.net/source/img-nsecosalon.webp)Sistema
+[![Seven Interno](https://trioni.net/source/img-seveninterno.webp) Club de rugby: Seven Interno. Fixture y resultados en vivo, votación y panel de la organización.](https://seveninternobrc.com.ar)
 
-### NS ECOsalón
+[![NIVEL 1](https://trioni.net/source/app-nivel1/img-nivel1-1.webp) Café: NIVEL 1. Menú online, mesas, comandas y caja.](https://www.nivel1.com.ar)
 
-Turnero, caja, finanzas y recordatorios por WhatsApp.
+[![APP de Entrenamientos](https://trioni.net/source/app-entrenamientos/0m.webp) Preparador físico: APP de Entrenamientos. Rutinas, turnos de antropometría y registro de cada alumno.](https://trioni.net/trabajo.html)
 
-](https://nsecosalon.com.ar) [![Benessere, almacén natural](https://trioni.net/source/img-benessere.webp)Sistema
+[![NS ECOsalón](https://trioni.net/source/img-nsecosalon.webp) Peluquería: NS ECOsalón. Turnero, caja, finanzas y recordatorios por WhatsApp.](https://nsecosalon.com.ar)
 
-### Benessere
+[![Benessere](https://trioni.net/source/img-benessere.webp) Almacén natural: Benessere. Punto de venta, stock y Club Benessere.](https://benesserenatural.com.ar)
 
-Punto de venta, stock y Club Benessere.
-
-](https://benesserenatural.com.ar) [![NIVEL 1, menú online](https://trioni.net/source/app-nivel1/img-nivel1-1.webp)Sistema
-
-### NIVEL 1
-
-Menú online, mesas y comandas.
-
-](https://www.nivel1.com.ar) [![FEHUSA, sitio web](https://trioni.net/source/img-fehusa.webp)Sitio web
-
-### FEHUSA
-
-Constructora en Córdoba.
-
-](https://www.fehusa.com.ar) [![Estudio Martini, sitio web](https://trioni.net/source/img-estudiomartini.webp)Sitio web
-
-### Estudio Martini
-
-Estudio de arquitectura.
-
-](https://www.estudiomartiniarquitectura.com.ar) [![PRAGA, sitio web](https://trioni.net/source/img-praga.webp)Sitio web
-
-### PRAGA
-
-Oficina de arquitectura en Neuquén.
-
-](https://praga.ar)
+[![Faci House](https://trioni.net/source/img-facihouse.webp) Casas modulares: Faci House. Sitio web con galería y presupuestador online.](https://www.facihouse.com.ar)
 
 ## Cómo va la cosa
 
@@ -108,13 +68,13 @@ Oficina de arquitectura en Neuquén.
 
 ### Armás tu pedido
 
-Con el armador de arriba o contándonos por WhatsApp. Tarda un minuto.
+Nos contás a qué te dedicás y qué querés resolver, en el inicio o por WhatsApp. Tarda un minuto.
 
 2
 
 ### Te pasamos el precio
 
-El mismo día, claro y por escrito. Sin letra chica escondida.
+Claro y por escrito. Un sitio web, el mismo día. Un sistema, después del diagnóstico gratis.
 
 3
 
@@ -127,6 +87,8 @@ Plazos: los sitios web salen online en 7 días o menos. El software a medida se 
 ## Preguntas frecuentes
 
 Todo lo que necesitás saber antes de empezar tu proyecto.
+
+No trabajamos con un rubro en particular: lo que analizamos es el proceso. Un taller, un consultorio, una distribuidora o un estudio profesional tienen problemas distintos pero la misma raíz.
 
 Trabajamos en dos líneas. Por un lado sitios web: institucionales, landing pages y portales corporativos, con hosting, SSL, dominio y soporte incluidos. Por el otro software a medida: webapps y sistemas de gestión, turnos online, portales para clientes y automatización de procesos internos.
 

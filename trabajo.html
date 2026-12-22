@@ -58,6 +58,8 @@
   }
 }
 </script>
+
+<link rel="stylesheet" href="escenas.css">
 <script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
 </head>
 <body>
@@ -103,26 +105,40 @@
 
 <main id="contenido">
 
-<!-- HERO -->
-<section class="ph">
-  <div>
-    <h1>Proyectos que <span class="stk">hablan</span> por nosotros</h1>
-    <p class="ph-lead">Una selección de nuestro trabajo, no la lista completa: elegimos los proyectos que mejor muestran lo que hacemos. Sitios web que ponen a un negocio online y sistemas a medida que le ordenan la operación por dentro.</p>
-    <div class="ph-ctas">
-      <a href="https://wa.me/5493525509152" data-wa="Hola Trioni, vi su portfolio y quiero algo así para mi negocio." class="btn-whatsapp"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.2-4.6-4.1-4.7-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Quiero algo así</a>
-      <a href="#proyectos" class="btn-ghost">Ver proyectos</a>
-    </div>
-  </div>
-  <div class="pila" aria-hidden="true">
-    <figure class="frame"><img src="source/img-fehusa.webp" alt="" width="1904" height="1080"></figure>
-    <figure class="frame"><img src="source/img-benessere.webp" alt="" width="1904" height="1080"></figure>
-    <figure class="frame"><img src="source/img-nsecosalon.webp" alt="" width="1904" height="1080" fetchpriority="high"></figure>
-  </div>
-</section>
-
+<section id="escenas" class="escenas" aria-label="Proyectos destacados"><div class="escenario">
+  <article class="esc esc-faci">
+    <img class="esc-fondo" src="source/escenas/faci-fondo.webp" alt="" fetchpriority="high">
+    <div class="modulo"><img src="source/escenas/faci-modulo.webp" alt="Grabado de una casa modular de Faci House colgada de una grúa" width="1200" height="2300"></div>
+    <div class="esc-texto intro"><h1>Proyectos que <span class="stk">hablan</span> por nosotros</h1><p>Una selección de nuestro trabajo. Cada proyecto tiene su mundo: bajá y entrá.</p>
+      <div class="ph-ctas"><a href="https://wa.me/5493525509152" class="btn-whatsapp"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.2-4.6-4.1-4.7-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg>Quiero algo así</a></div></div>
+    <div class="esc-texto proyecto"><span class="pill web">Sitio web</span><h2>Faci House</h2><p>Casas modulares fabricadas en Mar de Ajó y entregadas en todo el país. Galería de proyectos, presupuestador online y financiamiento.</p>
+      <a class="ficha" href="https://www.facihouse.com.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-facihouse.webp" alt="" width="1904" height="1080"></a>
+      <div class="esc-pie"><a class="btn-primary btn-sm" href="https://www.facihouse.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de Faci House (abre en otra pestaña)</span></a></div></div>
+  </article>
+  <div class="esc-corte"><article class="esc esc-seven">
+    <div class="marco"><div class="lamina" style="--f:.64"><img class="rayos" data-src="source/escenas/seven-rayos.webp" alt=""><div class="sombra"></div><img class="pelota" data-src="source/escenas/seven-pelota.webp" alt=""><img class="plena" data-src="source/escenas/seven-jugador.webp" alt="Grabado de un jugador del Seven Interno atrapando la pelota en un line"></div></div>
+    <div class="esc-texto proyecto"><span class="pill">Sistema</span><h2>Seven Interno</h2><p>El torneo de Baguales Rugby Club, con fixture y resultados en vivo, sala de campeones y votación de los mejores jugadores. La organización maneja cada partido desde su panel.</p>
+      <a class="ficha" href="https://seveninternobrc.com.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-seveninterno.webp" alt="" width="1904" height="1080"></a>
+      <div class="esc-pie"><a class="btn-primary btn-sm" href="https://seveninternobrc.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de Seven Interno (abre en otra pestaña)</span></a></div></div>
+  </article></div>
+  <div class="esc-corte"><article class="esc esc-martini">
+    <div class="marco"><div class="lamina" style="--f:.57"><div class="obra"><img class="plena" data-src="source/escenas/martini-obra.webp" alt="Grabado de una casa con pileta de noche"><img class="agua" data-src="source/escenas/martini-agua.webp" alt=""></div><div class="plano"><img class="plena" data-src="source/escenas/martini-plano.webp" alt=""></div><i class="regla"></i><i class="lupa"></i></div></div>
+    <div class="esc-texto proyecto"><span class="pill web">Sitio web</span><h2>Estudio Martini</h2><p>Estudio de arquitectura que acompaña del plano a la obra. Galería de proyectos, servicios y contacto directo.</p>
+      <a class="ficha" href="https://www.estudiomartiniarquitectura.com.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-estudiomartini.webp" alt="" width="1904" height="1080"></a>
+      <div class="esc-pie"><a class="btn-primary btn-sm" href="https://www.estudiomartiniarquitectura.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de Estudio Martini (abre en otra pestaña)</span></a></div><p class="pista">Pasá el mouse por la casa: abajo está el plano.</p></div>
+  </article></div>
+  <div class="esc-corte"><article class="esc esc-zoilo">
+    <video class="taller" data-src="source/escenas/zoilo.mp4" data-poster="source/escenas/zoilo-poster.webp" muted loop playsinline preload="none" aria-hidden="true"></video><canvas class="chispas" aria-hidden="true"></canvas>
+    <div class="esc-texto proyecto"><span class="pill web">Sitio web</span><h2>Zoilo Industrial</h2><p>Portones y cortinas metálicas hechos a medida en su propio taller. Trabajos, preguntas frecuentes y pedido de presupuesto.</p>
+      <a class="ficha" href="https://www.zoiloindustrial.com.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-zoilo.webp" alt="" width="1904" height="1080"></a>
+      <div class="esc-pie"><a class="btn-primary btn-sm" href="https://www.zoiloindustrial.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de Zoilo Industrial (abre en otra pestaña)</span></a></div></div>
+  </article></div>
+  <div class="indice" role="group" aria-label="Ir a un proyecto"><button type="button">Faci House</button><button type="button">Seven Interno</button><button type="button">Estudio Martini</button><button type="button">Zoilo Industrial</button></div>
+</div></section>
 <!-- PROYECTOS -->
 <section id="proyectos" class="section-alt">
   <div class="container">
+    <h2 class="section-title mas-titulo">Más trabajos</h2>
     <div class="filters" role="group" aria-label="Filtrar proyectos">
       <button class="filter-btn active" data-filter="all">Todos</button>
       <button class="filter-btn" data-filter="software">Sistemas</button>
@@ -132,16 +148,6 @@
     <p class="sr-only" id="filtro-estado" aria-live="polite"></p>
 
     <div class="projects-grid">
-
-      <article class="pj" data-category="software">
-        <a class="pj-shot" href="https://seveninternobrc.com.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-seveninterno.webp" alt="" width="1904" height="1080" loading="lazy"></a>
-        <div class="pj-body">
-          <span class="pill">Sistema</span>
-          <h3>Torneo de Seven Interno Baguales Rugby Club</h3>
-          <p>Web del torneo con fixture y resultados en vivo, sala de campeones y votación de los mejores jugadores. Con un panel para que la organización administre el torneo y cada partido de punta a punta.</p>
-          <a class="pj-link" href="https://seveninternobrc.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> del Torneo de Seven Interno (abre en otra pestaña)</span></a>
-        </div>
-      </article>
 
       <article class="pj" data-category="software">
         <a class="pj-shot" href="https://nsecosalon.com.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-nsecosalon.webp" alt="" width="1904" height="1080" loading="lazy"></a>
@@ -190,32 +196,12 @@
       </article>
 
       <article class="pj" data-category="web">
-        <a class="pj-shot" href="https://www.facihouse.com.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-facihouse.webp" alt="" width="1902" height="1080" loading="lazy"></a>
-        <div class="pj-body">
-          <span class="pill web">Sitio web</span>
-          <h3>Faci House</h3>
-          <p>Construcción modular en Mar de Ajó, Buenos Aires. Galería de proyectos, presupuestador online, financiamiento y preguntas frecuentes.</p>
-          <a class="pj-link" href="https://www.facihouse.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de Faci House (abre en otra pestaña)</span></a>
-        </div>
-      </article>
-
-      <article class="pj" data-category="web">
         <a class="pj-shot" href="https://www.fehusa.com.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-fehusa.webp" alt="" width="1904" height="1080" loading="lazy"></a>
         <div class="pj-body">
           <span class="pill web">Sitio web</span>
           <h3>FEHUSA</h3>
           <p>Estudio de arquitectura y constructora. Diseño vanguardista con galería de proyectos, formulario de contacto y preguntas frecuentes.</p>
           <a class="pj-link" href="https://www.fehusa.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de FEHUSA (abre en otra pestaña)</span></a>
-        </div>
-      </article>
-
-      <article class="pj" data-category="web">
-        <a class="pj-shot" href="https://www.estudiomartiniarquitectura.com.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-estudiomartini.webp" alt="" width="1904" height="1080" loading="lazy"></a>
-        <div class="pj-body">
-          <span class="pill web">Sitio web</span>
-          <h3>Estudio Martini</h3>
-          <p>Estudio de arquitectura. Galería de proyectos, servicios y formulario de contacto.</p>
-          <a class="pj-link" href="https://www.estudiomartiniarquitectura.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de Estudio Martini (abre en otra pestaña)</span></a>
         </div>
       </article>
 
@@ -236,16 +222,6 @@
           <h3>Ferreyra Constructora</h3>
           <p>Empresa constructora con galería de obras, servicios y trayectoria, más contacto directo por WhatsApp.</p>
           <a class="pj-link" href="https://ferreyraconstructora.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de Ferreyra Constructora (abre en otra pestaña)</span></a>
-        </div>
-      </article>
-
-      <article class="pj" data-category="web">
-        <a class="pj-shot" href="https://www.zoiloindustrial.com.ar" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="source/img-zoilo.webp" alt="" width="1884" height="1078" loading="lazy"></a>
-        <div class="pj-body">
-          <span class="pill web">Sitio web</span>
-          <h3>Zoilo Industrial</h3>
-          <p>Empresa industrial. Presencia profesional con catálogo de productos y formulario de contacto.</p>
-          <a class="pj-link" href="https://www.zoiloindustrial.com.ar" target="_blank" rel="noopener">Ver sitio<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg><span class="sr-only"> de Zoilo Industrial (abre en otra pestaña)</span></a>
         </div>
       </article>
 
@@ -405,5 +381,6 @@
 </template>
 
 <script src="./shared.js"></script>
+<script src="escenas.js"></script>
 </body>
 </html>
